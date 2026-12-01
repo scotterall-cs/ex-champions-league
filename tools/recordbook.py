@@ -31,35 +31,35 @@ TITLES=[("Dan",3,"2015, 2019, 2024"),("Tyler",3,"2016, 2017, 2023"),("Detrick",2
         ("Armstrong",1,"2018"),("Scott",1,"2021"),("Taylor",1,"2022"),("Greg",1,"2025")]
 NOTITLE=["Brian","Joe","Max","Sam","Tom"]
 
-STAND=[("Uncle Rico","Greg",24,15,4144.0,3688.6,106.26),
- ("Table Smashers","Tyler",23,16,4293.9,3954.9,110.10),
- ("YoSoyFiesta","Dan",23,16,4277.8,3925.0,109.69),
- ("maxhagler","Max",22,17,4117.2,3991.7,105.57),
- ("vaught12","Taylor",21,18,4038.1,4036.3,103.54),
- ("Kids College Funds","Armstrong",20,19,4118.3,4210.7,105.60),
- ("scert","Scott",19,20,4336.1,4228.3,111.18),
- ("Roughnecks","Joe",18,21,3903.8,4071.7,100.10),
- ("The Skin","Sam",17,22,3970.8,4175.6,101.82),
- ("Team bxkeegan","Brian",17,22,3623.6,3947.1,92.91),
- ("Win One for the Lipper","Tom",16,23,3771.0,4028.6,96.69),
- ("Cooking With Friends","Detrick",14,25,3755.1,4091.4,96.29)]
-BEST=[(167.86,"2025","12","Table Smashers"),
+STAND=[("Uncle Rico","Greg",25,15,4254.8,3781.4,106.37),
+ ("Table Smashers","Tyler",24,16,4417.8,4077.4,110.45),
+ ("YoSoyFiesta","Dan",24,16,4365.7,3962.4,109.14),
+ ("maxhagler","Max",23,17,4306.3,4089.5,107.66),
+ ("Kids College Funds","Armstrong",21,19,4242.2,4309.6,106.05),
+ ("vaught12","Taylor",21,19,4142.7,4147.0,103.57),
+ ("scert","Scott",19,21,4458.6,4352.2,111.46),
+ ("Roughnecks","Joe",18,22,4001.7,4260.8,100.04),
+ ("The Skin","Sam",17,23,4063.6,4286.5,101.59),
+ ("Team bxkeegan","Brian",17,23,3722.5,4071.0,93.06),
+ ("Win One for the Lipper","Tom",16,24,3808.4,4116.5,95.21),
+ ("Cooking With Friends","Detrick",15,25,3865.9,4196.0,96.65)]
+BEST=[(189.12,"2026","12","maxhagler"),
+ (167.86,"2025","12","Table Smashers"),
  (157.80,"2026","10","maxhagler"),
  (156.70,"2026","5","Uncle Rico"),
  (154.64,"2024","11","maxhagler"),
- (154.16,"2024","2","scert"),
- (153.56,"2026","8","Kids College Funds")]
+ (154.16,"2024","2","scert")]
 WORST=[(27.50,"2025","12","Team bxkeegan"),
+ (37.46,"2026","12","Win One for the Lipper"),
  (42.26,"2026","8","Roughnecks"),
  (42.64,"2024","2","Cooking With Friends"),
  (48.10,"2025","11","Team bxkeegan"),
- (49.50,"2026","7","Win One for the Lipper"),
- (52.28,"2025","14","Team bxkeegan")]
+ (49.50,"2026","7","Win One for the Lipper")]
 BLOW=[(97.04,"2025","12","Table Smashers",167.86,"Kids College Funds",70.82),
  (95.52,"2025","10","scert",149.92,"Team bxkeegan",54.40),
  (91.82,"2025","12","Uncle Rico",119.32,"Team bxkeegan",27.50),
- (76.20,"2026","8","Uncle Rico",118.46,"Roughnecks",42.26),
- (74.02,"2026","8","maxhagler",129.62,"Win One for the Lipper",55.60)]
+ (91.26,"2026","12","maxhagler",189.12,"Roughnecks",97.86),
+ (76.20,"2026","8","Uncle Rico",118.46,"Roughnecks",42.26)]
 CLOSE=[(0.10,"2026","2","maxhagler",118.56,"Kids College Funds",118.46),
  (0.46,"2025","8","Uncle Rico",115.42,"Table Smashers",114.96),
  (0.64,"2024","6","Uncle Rico",112.80,"Kids College Funds",112.16),
@@ -76,26 +76,26 @@ STREAK=[("Uncle Rico","Greg",16,4),
  ("Team bxkeegan","Brian",4,7),
  ("Win One for the Lipper","Tom",4,5),
  ("Cooking With Friends","Detrick",3,9),
- ("scert","Scott",3,4)]
-EFF=[("Table Smashers","Tyler",91.7,386.9,4),
- ("scert","Scott",91.2,420.3,5),
- ("YoSoyFiesta","Dan",91.0,422.5,5),
- ("Cooking With Friends","Detrick",90.0,415.0,4),
- ("vaught12","Taylor",89.8,458.4,3),
- ("Uncle Rico","Greg",89.7,475.9,2),
- ("Roughnecks","Joe",89.4,463.0,2),
- ("Win One for the Lipper","Tom",88.4,492.5,6),
- ("The Skin","Sam",87.9,544.5,3),
- ("maxhagler","Max",87.0,616.4,1),
- ("Team bxkeegan","Brian",86.1,583.9,1),
- ("Kids College Funds","Armstrong",86.1,663.8,3)]
+ ("scert","Scott",3,5)]
+EFF=[("Table Smashers","Tyler",91.7,402.3,4),
+ ("scert","Scott",91.4,420.3,6),
+ ("YoSoyFiesta","Dan",90.8,442.9,5),
+ ("Uncle Rico","Greg",89.9,475.9,3),
+ ("Cooking With Friends","Detrick",89.9,432.8,4),
+ ("vaught12","Taylor",89.9,467.5,3),
+ ("Roughnecks","Joe",89.4,474.3,2),
+ ("Win One for the Lipper","Tom",88.4,499.2,6),
+ ("The Skin","Sam",88.0,554.0,3),
+ ("maxhagler","Max",87.0,646.2,1),
+ ("Team bxkeegan","Brian",86.1,600.6,1),
+ ("Kids College Funds","Armstrong",86.0,687.8,3)]
 # --- DERIVED HEADER FACTS -------------------------------------------------
 # These were typed once and then rotted: the page said "Forty games each" when
 # it was 34, and the footer claimed coverage "through week 1 of 2026". Anything
 # that restates a number in words is computed here instead.
-THRU_WEEK = 11
-GAMES_EACH = 39
-DATED = "24 November 2026"
+THRU_WEEK = 12
+GAMES_EACH = 40
+DATED = "1 December 2026"
 
 def _eff_para():
     """The efficiency verdict. Tyler led for weeks; at week 8 Scott passed him."""

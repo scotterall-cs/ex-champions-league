@@ -5,7 +5,7 @@ Emits every data block for a given week, ready to paste into the generators.
     python tools/pull.py <week>
 
 Nothing here is typed by hand. Paste the output into:
-  tools/recap.py      GAMES, STAND, EFF, TOP, DUDS, CLASS_WK/PPG/SEASON/ALLTIME
+  tools/recap.py      GAMES, STAND, EFF, TOP, DUDS, CLASS_WK/PPG/SEASON/ALLTIME, TRADES
   tools/recordbook.py STAND, BEST, WORST, BLOW, STREAK, EFF, THRU_WEEK, GAMES_EACH
   tools/build.py      the 2026 SEASONS row
 Then write STORIES / CALLOUT / NEXTWEEK prose yourself and run the generators.
@@ -198,6 +198,44 @@ print("EFF=[", end="")
 for i, r in enumerate(sorted(act, key=lambda r: -act[r] / opts[r])):
     print('%s("%s","%s",%.1f,%.1f,%d)' % ("" if i == 0 else ",\n ",
           TEAM[r], WHO[r], act[r] / opts[r] * 100, opts[r] - act[r], perf[r]), end="")
+print("]")
+
+# ---- trades -------------------------------------------------------------
+# Every completed trade this season, with what each side has actually scored
+# from the trade's week onward. Nothing here is judged by hand.
+_own = defaultdict(dict); _pp = defaultdict(dict)
+for _w in range(1, WEEK + 1):
+    for _m in api("league/%s/matchups/%d" % (LEAGUE, _w)):
+        for _pid in _m.get("players") or []:
+            _own[_pid][_w] = _m["roster_id"]
+            _pp[_pid][_w] = round(float((_m.get("players_points") or {}).get(_pid, 0.0)), 2)
+
+_rows = []
+for _w in range(1, WEEK + 1):
+    for _t in api("league/%s/transactions/%d" % (LEAGUE, _w)):
+        if _t.get("type") != "trade" or _t.get("status") != "complete":
+            continue
+        _r = _t.get("roster_ids") or []
+        if len(_r) != 2:
+            continue
+        _got = defaultdict(list); _tot = defaultdict(float); _pk = defaultdict(list)
+        for _pid, _to in (_t.get("adds") or {}).items():
+            _d = P.get(_pid) or {}
+            _n = _d.get("full_name") or _d.get("last_name") or _pid
+            _tot[_to] += sum(_pp[_pid].get(_x, 0.0) for _x in range(_w, WEEK + 1))
+            _got[_to].append("%s (%s)" % (_n, _d.get("position") or "?"))
+        for _d2 in _t.get("draft_picks") or []:
+            _pk[_d2.get("owner_id")].append("%s R%s" % (_d2.get("season"), _d2.get("round")))
+        _a, _b = _r
+        _rows.append((_w, WHO[_a], "; ".join(_got[_a]), round(_tot[_a], 2), "; ".join(_pk[_a]),
+                          WHO[_b], "; ".join(_got[_b]), round(_tot[_b], 2), "; ".join(_pk[_b])))
+
+print()
+print("=" * 72); print("recap.py  TRADES  (points each side scored since the trade)"); print("=" * 72)
+print("TRADES=[", end="")
+for _i, _r in enumerate(_rows):
+    print('%s(%d,"%s","%s",%.2f,"%s","%s","%s",%.2f,"%s")'
+          % ((("" if _i == 0 else ",\n "),) + _r), end="")
 print("]")
 
 print()

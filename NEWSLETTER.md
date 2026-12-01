@@ -31,6 +31,7 @@ Before starting, confirm the week is actually final: `tools/pull.py` warns if th
 
 - **`STORIES`** in `recap.py` — four items, `(emoji, kicker, team, body)`. The subject must be a team name from the roster map, or any string if the story covers more than one team (the colour falls back to neutral).
 - **`CALLOUT`** — the Roughnecks corner. See below.
+- Nothing in the trade ledger. `pull.py` emits `TRADES` with each side's points since the deal; `recap.py` renders it and flags the side ahead. Leave the numbers alone and write the verdict in a story.
 - Superlatives. `pull.py` gives you ranked lists &mdash; read them rather than trusting memory.
 - **`NEXTWEEK`** — four written-up matchups. The other two are rendered automatically from the fetched schedule under “Also on the slate”, so the page always shows all six; pick the four with the best angles and the rest look after themselves. **Copy the pairings from the bottom of `pull.py` output. Never type them from memory.** `recap.py` fetches the real schedule and aborts if a previewed matchup does not exist.
 - The one-line week summary in `tools/weeks.json`.
