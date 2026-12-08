@@ -110,6 +110,19 @@ th{font-size:10px; letter-spacing:.07em; text-transform:uppercase; color:var(--i
 .nwv{font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3)}
 .nwr{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.05em; color:var(--ink-3)}
 .nw p{margin:0; font-size:16px; color:var(--ink-2); max-width:62ch}
+table.pf td.pf-t{font-weight:600; white-space:nowrap}
+table.pf td.pf-r,table.pf td.pf-p{font-family:"IBM Plex Mono",monospace; font-variant-numeric:tabular-nums; white-space:nowrap}
+table.pf td.pf-p{text-align:right; color:var(--ink-3)}
+table.pf td.pf-n{color:var(--ink-2); font-size:13.5px}
+table.pf td.pf-s{width:1%}
+.pf-chip{display:inline-block; font-family:"IBM Plex Mono",monospace; font-size:9px; font-weight:600;
+  letter-spacing:.12em; text-transform:uppercase; padding:3px 7px; border-radius:2px; white-space:nowrap}
+.pf-chip.pf-in{background:#1d3324; color:#6fd48b}
+.pf-chip.pf-bubble{background:#3a2f16; color:var(--c12)}
+.pf-chip.pf-out{background:#2a2126; color:#9a7079}
+tr.pf-out td{opacity:.6}
+.pf-note{font-size:14.5px; color:var(--ink-2); max-width:64ch; margin:14px 0 0;
+  border-left:2px solid var(--rule-strong); padding-left:14px}
 table.trades td.tm{font-weight:600; white-space:nowrap}
 table.trades td.tg{color:var(--ink-2); font-size:13px}
 table.trades td.tp{font-family:"IBM Plex Mono",monospace; font-variant-numeric:tabular-nums; text-align:right}
@@ -145,6 +158,14 @@ footer{margin-top:48px; padding-top:16px; border-top:1px solid var(--rule);
   <p class="eyebrow">2026 Season &nbsp;&middot;&nbsp; Recap</p>
   <h1 class="disp">Week 13</h1>
   <p class="sub">&rsquo;11 win four of five cross-class games to lead 67&ndash;64, Armstrong beats Max by 0.66, and the sellout watch opens for business.</p>
+
+  <h2 class="disp">The playoff picture</h2>
+  <p class="sub-h">Six of the twelve go through, seeded on record with points for breaking ties. Week 14 is the last regular-season week; the playoffs start in week 15. <b>Four teams are already in, four are already out, and four are left fighting over two places.</b></p>
+  <div class="tablewrap"><table class="pf">
+    <thead><tr><th scope="col">Status</th><th scope="col">Team</th><th scope="col">W&ndash;L</th><th scope="col">Points for</th><th scope="col">What it needs</th></tr></thead>
+    <tbody><tr class="pf-in"><td class="pf-s"><span class="pf-chip pf-in">In</span></td><td class="pf-t c12">maxhagler</td><td class="pf-r">10&ndash;3</td><td class="pf-p">1631.00</td><td class="pf-n">Clinched. Top seed unless Greg wins and he does not &mdash; and he is 219 points clear on the tiebreak anyway.</td></tr><tr class="pf-in"><td class="pf-s"><span class="pf-chip pf-in">In</span></td><td class="pf-t c11">Uncle Rico</td><td class="pf-r">10&ndash;3</td><td class="pf-p">1411.96</td><td class="pf-n">Clinched. Level with Max on record, behind on points for, so the top seed needs results.</td></tr><tr class="pf-in"><td class="pf-s"><span class="pf-chip pf-in">In</span></td><td class="pf-t c11">Kids College Funds</td><td class="pf-r">9&ndash;4</td><td class="pf-p">1418.54</td><td class="pf-n">Clinched. Nobody below can reach nine wins.</td></tr><tr class="pf-in"><td class="pf-s"><span class="pf-chip pf-in">In</span></td><td class="pf-t c11">YoSoyFiesta</td><td class="pf-r">7&ndash;6</td><td class="pf-p">1461.54</td><td class="pf-n">In, barring absurdity. Even at 7&ndash;7 he is <b>99.70 points of tiebreak clear</b> of Sam, the nearest side that can draw level on record.</td></tr><tr class="pf-bubble"><td class="pf-s"><span class="pf-chip pf-bubble">Bubble</span></td><td class="pf-t c12">vaught12</td><td class="pf-r">7&ndash;6</td><td class="pf-p">1336.58</td><td class="pf-n"><b>Beat Greg and he is in.</b> Lose and he needs Sam and Tyler to slip, because both are above him on points for.</td></tr><tr class="pf-bubble"><td class="pf-s"><span class="pf-chip pf-bubble">Bubble</span></td><td class="pf-t c11">Team bxkeegan</td><td class="pf-r">7&ndash;6</td><td class="pf-p">1210.12</td><td class="pf-n"><b>Beat Dan and he is in.</b> Lose and it gets bleak: 1210.12 is the lowest of the four, so every tie goes against him.</td></tr><tr class="pf-bubble"><td class="pf-s"><span class="pf-chip pf-bubble">Bubble</span></td><td class="pf-t c12">The Skin</td><td class="pf-r">6&ndash;7</td><td class="pf-p">1361.84</td><td class="pf-n"><b>Must beat Scott.</b> Then he is in unless <b>both</b> Taylor and Brian win. Highest points for of anyone outside the six.</td></tr><tr class="pf-bubble"><td class="pf-s"><span class="pf-chip pf-bubble">Bubble</span></td><td class="pf-t c12">Table Smashers</td><td class="pf-r">6&ndash;7</td><td class="pf-p">1360.62</td><td class="pf-n"><b>Must beat Max</b>, the league leader. Then he needs Sam to lose, or both Taylor and Brian to lose.</td></tr><tr class="pf-out"><td class="pf-s"><span class="pf-chip pf-out">Out</span></td><td class="pf-t c12">Cooking With Friends</td><td class="pf-r">5&ndash;8</td><td class="pf-p">1356.76</td><td class="pf-n">Eliminated. Six wins cannot catch six teams already guaranteed seven.</td></tr><tr class="pf-out"><td class="pf-s"><span class="pf-chip pf-out">Out</span></td><td class="pf-t c11">Win One for the Lipper</td><td class="pf-r">5&ndash;8</td><td class="pf-p">1043.94</td><td class="pf-n">Eliminated.</td></tr><tr class="pf-out"><td class="pf-s"><span class="pf-chip pf-out">Out</span></td><td class="pf-t c11">scert</td><td class="pf-r">4&ndash;9</td><td class="pf-p">1282.18</td><td class="pf-n">Eliminated, with 1282.18 scored &mdash; more than two teams who finish above him.</td></tr><tr class="pf-out"><td class="pf-s"><span class="pf-chip pf-out">Out</span></td><td class="pf-t c11">Roughnecks</td><td class="pf-r">2&ndash;11</td><td class="pf-p">1070.26</td><td class="pf-n">Eliminated a while ago. Playing for damage, as the corner has already instructed.</td></tr></tbody>
+  </table></div>
+  <p class="pf-note"><b>The one that decides it:</b> Dan plays Brian, so one of the two 7&ndash;6 sides is guaranteed a win and a place. The other three bubble teams are then scrapping over what is left. And be careful with the tiebreak &mdash; <b>Sam leads Tyler by 1.22 points</b> across thirteen weeks, so if they both win and finish level, the last place is settled by whoever scores more on Sunday afternoon. Everything above uses points for as it stands today; week 14 adds to it.</p>
 
   <h2 class="disp">Scoreboard</h2>
   <ul class="games"><li class="g">

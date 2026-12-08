@@ -31,6 +31,7 @@ Before starting, confirm the week is actually final: `tools/pull.py` warns if th
 
 - **`STORIES`** in `recap.py` — four items, `(emoji, kicker, team, body)`. The subject must be a team name from the roster map, or any string if the story covers more than one team (the colour falls back to neutral).
 - **`CALLOUT`** — the Roughnecks corner. See below.
+- **`PLAYOFFS`** — a one-off playoff-picture table rendered above the scoreboard. Statuses must come from enumerating every remaining outcome, never from reasoning about the table by eye: `scratchpad/playoffs.py` ran all 64 week-14 combinations and found Dan already safe at 7–7 on points for, which no amount of squinting at the standings would have shown. Set `PLAYOFFS = None` to drop it.
 - **`SELLOUT`** — the sellout watch, trialled in week 13 at Sam's own request: a running ledger of his trade with Greg and his form since. Set `SELLOUT = None` in any week it has nothing to add. It is about Sam, so it can be as harsh as the numbers allow — but only as harsh as the numbers allow.
 - Nothing in the trade ledger. `pull.py` emits `TRADES` with each side's points since the deal; `recap.py` renders it and flags the side ahead. Leave the numbers alone and write the verdict in a story.
 - Superlatives. `pull.py` gives you ranked lists &mdash; read them rather than trusting memory.

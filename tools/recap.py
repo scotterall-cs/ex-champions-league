@@ -152,6 +152,41 @@ SELLOUT = ("&#128184;","The sellout watch","New this week",
  '<p>And it did not start with the trade. Over three seasons Sam is <b>17&ndash;24</b>, tenth of twelve on '
  'wins, ninth of twelve on lineup efficiency, and has abandoned <b>556.6</b> points on his own bench, the '
  'fourth-most in the league. The trade did not make him bad at this. It removed the alibi.</p>')
+PLAYOFFS = ("The playoff picture",
+ '<p class="sub-h">Six of the twelve go through, seeded on record with points for breaking ties. '
+ 'Week 14 is the last regular-season week; the playoffs start in week 15. '
+ '<b>Four teams are already in, four are already out, and four are left fighting over two places.</b></p>',
+ [
+  ("in","maxhagler","10&ndash;3",1631.00,
+   "Clinched. Top seed unless Greg wins and he does not &mdash; and he is 219 points clear on the tiebreak anyway."),
+  ("in","Uncle Rico","10&ndash;3",1411.96,
+   "Clinched. Level with Max on record, behind on points for, so the top seed needs results."),
+  ("in","Kids College Funds","9&ndash;4",1418.54,
+   "Clinched. Nobody below can reach nine wins."),
+  ("in","YoSoyFiesta","7&ndash;6",1461.54,
+   "In, barring absurdity. Even at 7&ndash;7 he is <b>99.70 points of tiebreak clear</b> of Sam, "
+   "the nearest side that can draw level on record."),
+  ("bubble","vaught12","7&ndash;6",1336.58,
+   "<b>Beat Greg and he is in.</b> Lose and he needs Sam and Tyler to slip, because both are above him on points for."),
+  ("bubble","Team bxkeegan","7&ndash;6",1210.12,
+   "<b>Beat Dan and he is in.</b> Lose and it gets bleak: 1210.12 is the lowest of the four, so every tie goes against him."),
+  ("bubble","The Skin","6&ndash;7",1361.84,
+   "<b>Must beat Scott.</b> Then he is in unless <b>both</b> Taylor and Brian win. Highest points for of anyone outside the six."),
+  ("bubble","Table Smashers","6&ndash;7",1360.62,
+   "<b>Must beat Max</b>, the league leader. Then he needs Sam to lose, or both Taylor and Brian to lose."),
+  ("out","Cooking With Friends","5&ndash;8",1356.76,
+   "Eliminated. Six wins cannot catch six teams already guaranteed seven."),
+  ("out","Win One for the Lipper","5&ndash;8",1043.94,"Eliminated."),
+  ("out","scert","4&ndash;9",1282.18,
+   "Eliminated, with 1282.18 scored &mdash; more than two teams who finish above him."),
+  ("out","Roughnecks","2&ndash;11",1070.26,
+   "Eliminated a while ago. Playing for damage, as the corner has already instructed."),
+ ],
+ '<p class="pf-note"><b>The one that decides it:</b> Dan plays Brian, so one of the two 7&ndash;6 sides is '
+ 'guaranteed a win and a place. The other three bubble teams are then scrapping over what is left. '
+ 'And be careful with the tiebreak &mdash; <b>Sam leads Tyler by 1.22 points</b> across thirteen weeks, so if '
+ 'they both win and finish level, the last place is settled by whoever scores more on Sunday afternoon. '
+ 'Everything above uses points for as it stands today; week 14 adds to it.</p>')
 NEXTWEEK = [
  ("The Skin","scert","Sam 6&ndash;7 vs Scott 4&ndash;9",
   "The two saddest stories in the league, cross-class, with &rsquo;11 three clear. Sam has lost two straight "
@@ -258,6 +293,24 @@ callout_html=(f'<aside class="callout"><div class="coh"><span class="coi">{CALLO
 sellout_html=(f'<aside class="callout sellout"><div class="coh"><span class="coi">{SELLOUT[0]}</span>'
  f'<span class="cot">{SELLOUT[1]}</span><span class="cok">{SELLOUT[2]}</span></div>'
  f'{SELLOUT[3]}</aside>') if SELLOUT else ""
+# The playoff picture. One-off; set PLAYOFFS = None to drop it.
+playoffs_html = ""
+if PLAYOFFS:
+    _h, _intro, _rows, _outro = PLAYOFFS
+    _label = {"in": "In", "bubble": "Bubble", "out": "Out"}
+    _tr = "".join(
+        f'<tr class="pf-{st}"><td class="pf-s"><span class="pf-chip pf-{st}">{_label[st]}</span></td>'
+        f'<td class="pf-t c{cls(tm)}">{tm}</td><td class="pf-r">{rec}</td>'
+        f'<td class="pf-p">{pf:.2f}</td><td class="pf-n">{path}</td></tr>'
+        for st, tm, rec, pf, path in _rows)
+    playoffs_html = (
+        f'  <h2 class="disp">{_h}</h2>\n  {_intro}\n'
+        '  <div class="tablewrap"><table class="pf">\n'
+        '    <thead><tr><th scope="col">Status</th><th scope="col">Team</th>'
+        '<th scope="col">W&ndash;L</th><th scope="col">Points for</th>'
+        '<th scope="col">What it needs</th></tr></thead>\n'
+        f'    <tbody>{_tr}</tbody>\n  </table></div>\n  {_outro}\n')
+
 nextweek_html="".join(
  f'<div class="nw"><div class="nwh"><span class="nwt c{cls(a)}">{a}</span>'
  f'<span class="nwv">v</span><span class="nwt c{cls(b)}">{b}</span>'
@@ -422,6 +475,19 @@ th{{font-size:10px; letter-spacing:.07em; text-transform:uppercase; color:var(--
 .nwv{{font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3)}}
 .nwr{{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.05em; color:var(--ink-3)}}
 .nw p{{margin:0; font-size:16px; color:var(--ink-2); max-width:62ch}}
+table.pf td.pf-t{{font-weight:600; white-space:nowrap}}
+table.pf td.pf-r,table.pf td.pf-p{{font-family:"IBM Plex Mono",monospace; font-variant-numeric:tabular-nums; white-space:nowrap}}
+table.pf td.pf-p{{text-align:right; color:var(--ink-3)}}
+table.pf td.pf-n{{color:var(--ink-2); font-size:13.5px}}
+table.pf td.pf-s{{width:1%}}
+.pf-chip{{display:inline-block; font-family:"IBM Plex Mono",monospace; font-size:9px; font-weight:600;
+  letter-spacing:.12em; text-transform:uppercase; padding:3px 7px; border-radius:2px; white-space:nowrap}}
+.pf-chip.pf-in{{background:#1d3324; color:#6fd48b}}
+.pf-chip.pf-bubble{{background:#3a2f16; color:var(--c12)}}
+.pf-chip.pf-out{{background:#2a2126; color:#9a7079}}
+tr.pf-out td{{opacity:.6}}
+.pf-note{{font-size:14.5px; color:var(--ink-2); max-width:64ch; margin:14px 0 0;
+  border-left:2px solid var(--rule-strong); padding-left:14px}}
 table.trades td.tm{{font-weight:600; white-space:nowrap}}
 table.trades td.tg{{color:var(--ink-2); font-size:13px}}
 table.trades td.tp{{font-family:"IBM Plex Mono",monospace; font-variant-numeric:tabular-nums; text-align:right}}
@@ -458,6 +524,7 @@ footer{{margin-top:48px; padding-top:16px; border-top:1px solid var(--rule);
   <h1 class="disp">Week {WEEK}</h1>
   <p class="sub">{SUB}</p>
 
+{playoffs_html}
   <h2 class="disp">Scoreboard</h2>
   <ul class="games">{game_rows}</ul>
 
