@@ -21,9 +21,9 @@ def publish(name, body):
     return p
 E,T = "11","12"
 
-WEEK = 12
+WEEK = 13
 SEASON = "2026"
-DATED = "1 December 2026"
+DATED = "8 December 2026"
 
 # The standfirst under the headline. It was hardcoded in the template until week
 # 10, so weeks 7, 8, 9 and 10 all shipped with week 6's sentence under their own
@@ -36,82 +36,79 @@ assert SUB, "tools/weeks.json has no summary for week %d - add it before buildin
 
 # winner, w_pts, loser, l_pts, cross-class?
 GAMES = [
- ("maxhagler",189.12,"Roughnecks",97.86,True),
- ("Table Smashers",123.96,"scert",122.50,True),
- ("Kids College Funds",123.92,"Team bxkeegan",98.94,False),
- ("Uncle Rico",110.82,"The Skin",92.74,True),
- ("Cooking With Friends",110.74,"vaught12",104.60,False),
- ("YoSoyFiesta",87.94,"Win One for the Lipper",37.46,False),
+ ("YoSoyFiesta",139.22,"scert",95.86,False),
+ ("Uncle Rico",119.62,"Cooking With Friends",111.58,True),
+ ("Kids College Funds",110.82,"maxhagler",110.16,True),
+ ("Team bxkeegan",98.34,"Table Smashers",72.08,True),
+ ("Win One for the Lipper",92.00,"The Skin",83.38,True),
+ ("vaught12",84.30,"Roughnecks",70.40,True),
 ]
 CLASSOF={"Table Smashers":T,"maxhagler":T,"The Skin":T,"vaught12":T,"Cooking With Friends":T,
  "Kids College Funds":E,"scert":E,"Roughnecks":E,"YoSoyFiesta":E,"Uncle Rico":E,
  "Win One for the Lipper":E,"Team bxkeegan":E}
-STAND=[("maxhagler",10,2,1520.84,1212.86,1773.44),
- ("Uncle Rico",9,3,1292.34,1113.14,1374.34),
- ("Kids College Funds",8,4,1307.72,1205.92,1539.14),
- ("YoSoyFiesta",6,6,1322.32,1234.64,1477.76),
- ("Table Smashers",6,6,1288.54,1212.58,1415.24),
- ("The Skin",6,6,1278.46,1267.10,1348.66),
- ("vaught12",6,6,1252.28,1184.18,1428.34),
- ("Team bxkeegan",6,6,1111.78,1152.06,1256.30),
- ("Cooking With Friends",5,7,1245.18,1256.92,1386.28),
- ("scert",4,8,1186.32,1344.78,1332.92),
- ("Win One for the Lipper",4,8,951.94,1159.16,1111.46),
- ("Roughnecks",2,10,999.86,1414.24,1147.16)]
-EFF=[("Uncle Rico",100.0,0.00),
- ("scert",100.0,0.00),
- ("vaught12",92.0,9.10),
- ("The Skin",90.7,9.50),
- ("Roughnecks",89.6,11.30),
- ("Table Smashers",88.9,15.40),
- ("maxhagler",86.4,29.80),
- ("Cooking With Friends",86.2,17.80),
- ("Team bxkeegan",85.6,16.70),
- ("Win One for the Lipper",84.8,6.70),
- ("Kids College Funds",83.8,23.92),
- ("YoSoyFiesta",81.2,20.40)]
-TOP=[(45.70,"Jahmyr Gibbs","RB","maxhagler"),
- (42.00,"Chuba Hubbard","RB","maxhagler"),
- (40.00,"Rhamondre Stevenson","RB","Table Smashers"),
- (37.50,"DeVonta Smith","WR","Roughnecks"),
- (31.80,"Javonte Williams","RB","vaught12")]
-DUDS=[(-1.00,"Colston Loveland","TE","YoSoyFiesta"),
- (0.00,"Brock Bowers","TE","Table Smashers"),
- (0.00,"Buccaneers","DEF","Win One for the Lipper"),
- (0.00,"Chase McLaughlin","K","Roughnecks")]
+STAND=[("maxhagler",10,3,1631.00,1323.68,1903.64),
+ ("Uncle Rico",10,3,1411.96,1224.72,1496.26),
+ ("Kids College Funds",9,4,1418.54,1316.08,1657.50),
+ ("YoSoyFiesta",7,6,1461.54,1330.50,1625.68),
+ ("vaught12",7,6,1336.58,1254.58,1522.48),
+ ("Team bxkeegan",7,6,1210.12,1224.14,1357.54),
+ ("The Skin",6,7,1361.84,1359.10,1434.64),
+ ("Table Smashers",6,7,1360.62,1310.92,1503.92),
+ ("Cooking With Friends",5,8,1356.76,1376.54,1510.76),
+ ("Win One for the Lipper",5,8,1043.94,1242.54,1210.66),
+ ("scert",4,9,1282.18,1484.00,1430.24),
+ ("Roughnecks",2,11,1070.26,1498.54,1227.06)]
+EFF=[("scert",98.5,1.46),
+ ("Uncle Rico",98.1,2.30),
+ ("Team bxkeegan",97.1,2.90),
+ ("The Skin",97.0,2.60),
+ ("YoSoyFiesta",94.1,8.70),
+ ("Kids College Funds",93.6,7.54),
+ ("Win One for the Lipper",92.7,7.20),
+ ("Cooking With Friends",89.6,12.90),
+ ("vaught12",89.5,9.84),
+ ("Roughnecks",88.1,9.50),
+ ("maxhagler",84.6,20.04),
+ ("Table Smashers",81.3,16.60)]
+TOP=[(34.40,"Justin Jefferson","WR","YoSoyFiesta"),
+ (29.32,"Brock Purdy","QB","Uncle Rico"),
+ (27.70,"Carnell Tate","WR","YoSoyFiesta"),
+ (27.50,"Pat Bryant","WR","scert"),
+ (27.40,"Rome Odunze","WR","Team bxkeegan")]
+DUDS=[(-0.20,"Rico Dowdle","RB","scert"),
+ (0.00,"Sam Roush","TE","Roughnecks"),
+ (0.00,"Tee Higgins","WR","Cooking With Friends"),
+ (0.40,"Jayden Daniels","QB","vaught12")]
 TRADES=[(1,"Armstrong","",0.00,"2026 R9; 2026 R10","Dan","",0.00,"2026 R11; 2026 R8"),
- (8,"Max","Sam LaPorta (TE); George Pickens (WR); Vikings (DEF)",158.70,"2027 R11; 2027 R14","Joe","Keon Coleman (WR); TreVeyon Henderson (RB); Browns (DEF)",8.40,"2027 R4; 2027 R6"),
- (11,"Sam","Garrett Wilson (WR)",14.80,"","Greg","Mike Evans (WR)",24.80,"2027 R3"),
- (11,"Sam","Josh Allen (QB)",19.70,"","Greg","Brock Purdy (QB)",22.20,"2027 R2"),
- (12,"Scott","Rico Dowdle (RB)",5.90,"2027 R5","Greg","Kenneth Walker III (RB)",0.00,"2027 R9"),
- (12,"Tyler","Bhayshul Tuten (RB)",0.00,"2027 R2","Armstrong","Amon-Ra St. Brown (WR)",18.10,"2027 R4")]
+ (8,"Max","Sam LaPorta (TE); George Pickens (WR); Vikings (DEF)",170.30,"2027 R11; 2027 R14","Joe","Keon Coleman (WR); TreVeyon Henderson (RB); Browns (DEF)",8.40,"2027 R4; 2027 R6"),
+ (11,"Sam","Garrett Wilson (WR)",14.80,"","Greg","Mike Evans (WR)",32.20,"2027 R3"),
+ (11,"Sam","Josh Allen (QB)",42.38,"","Greg","Brock Purdy (QB)",51.52,"2027 R2"),
+ (12,"Sam","",0.00,"2027 R14; 2027 R15","Greg","",0.00,""),
+ (12,"Scott","Rico Dowdle (RB)",5.70,"2027 R5","Greg","Kenneth Walker III (RB)",17.50,"2027 R9"),
+ (12,"Tyler","Bhayshul Tuten (RB)",0.00,"2027 R2","Armstrong","Amon-Ra St. Brown (WR)",27.20,"2027 R4")]
 STORIES = [
- ("&#128165;","189.12. The highest score this league has ever seen","maxhagler",
-  "Max broke the all-time record and did not leave a scratch on it. <b>189.12</b> beats Tyler&rsquo;s 167.86 "
-  "from 2025 by <b>21.26</b>. <b>Jahmyr Gibbs went for 45.70 and Chuba Hubbard for 42.00</b> &mdash; 87.70 "
-  "from two running backs, which on its own would have beaten Tom&rsquo;s entire team. "
-  "Joe was the unfortunate opposite number and lost by <b>91.26</b>, the fourth-biggest beating on record. "
-  "Max is <b>10&ndash;2</b>."),
- ("&#128184;","Sam sold the future and bought a worse team","The Skin",
-  "Two weeks ago Sam sent Greg <b>Mike Evans, Brock Purdy, a 2027 second-round pick and a 2027 third-round "
-  "pick</b>, and got back Garrett Wilson and Josh Allen. Since that moment the players he gave away have "
-  "scored <b>47.00</b> for Greg. The players he received have scored <b>34.50</b> for him. "
-  "<b>He paid two premium picks to become 12.50 points worse.</b> "
-  "He sold Purdy immediately after Purdy&rsquo;s two best weeks of the season &mdash; 57.94 across weeks nine "
-  "and ten &mdash; and the punchline arrived on schedule: <b>Greg beat him 110.82 to 92.74 on Sunday</b>, "
-  "with Mike Evans in the starting lineup. Greg is 9&ndash;3, Sam is 6&ndash;6, and Greg owns Sam&rsquo;s "
-  "first two picks of next year. Full ledger below."),
- ("&#128557;","Scott was perfect and lost by a point and a half","scert",
-  "Tyler beat him <b>123.96 to 122.50</b>. Scott set a <b>flawless lineup &mdash; 100.0% efficiency, 0.00 on "
-  "the bench</b>, scored 122.50, his third-best of the season, and lost by <b>1.46</b>. "
-  "Last week he left a winning lineup on his bench; this week he left nothing at all and it made no "
-  "difference. He is 4&ndash;8 with 1186.32 points scored and <b>1344.78</b> conceded. "
-  "At some point this stops being a run of luck and starts being a haunting."),
- ("&#127891;","Level again, with five cross-class games to come","The class war",
-  "Tom posted <b>37.46</b>, the <b>second-lowest score in the league&rsquo;s recorded history</b>, and Dan "
-  "beat him without getting out of second gear. &rsquo;12 took the week 2&ndash;1 and the all-time series is "
-  "<b>63&ndash;63</b> &mdash; level for the second time in three weeks. "
-  "<b>Five of next week&rsquo;s six games are cross-class.</b> Whatever happens to this rivalry happens on Sunday."),
+ ("&#127891;","&rsquo;11 take the rivalry by three","The class war",
+  "Five cross-class games, and <b>&rsquo;11 won four of them</b>. Tom over Sam, Brian over Tyler, Greg over "
+  "Detrick and Armstrong over Max. &rsquo;12&rsquo;s single win was Taylor over Joe. "
+  "A fortnight ago this was level at 63 apiece. It is now <b>67&ndash;64</b> to &rsquo;11, a three-game lead "
+  "and the widest it has been since week nine, and &rsquo;11 outscored &rsquo;12 by <b>103.75 to 92.30</b> per team "
+  "on the day. One bad Sunday and twelve seasons of parity is suddenly a gap."),
+ ("&#128072;","Armstrong beats Max by nought point six six","Kids College Funds",
+  "<b>110.82 to 110.16.</b> The <b>second-closest game of the season</b>, behind only the 0.10 in week two, "
+  "and it ends Max&rsquo;s five-game winning run the week after he scored 189.12. "
+  "The detail that will keep Max up: he set only <b>84.6% of his lineup and left 20.04 on the bench</b>. "
+  "His optimal was 130.20. He did not lose this by 0.66, he lost it by twenty."),
+ ("&#129351;","Greg draws level at the top","Uncle Rico",
+  "Greg beat Detrick <b>119.62 to 111.58</b> and is <b>10&ndash;3</b>, tied with Max for first. "
+  "<b>Brock Purdy threw up 29.32 for him</b>, the second-highest individual score anyone posted this week. "
+  "He has won two straight after losing three, holds two other managers&rsquo; picks, and has conceded "
+  "<b>1224.72</b>, second-fewest in the league by barely half a point. "
+  "Everything keeps going Greg&rsquo;s way and some of it he has arranged himself."),
+ ("&#128201;","Tyler sets the worst lineup of the week","Table Smashers",
+  "Brian beat him <b>98.34 to 72.08</b>. Tyler managed <b>81.3% efficiency</b>, the worst of the twelve, and "
+  "left 16.60 on the bench &mdash; which for the best career lineup manager in this league is close to "
+  "heresy. He is 6&ndash;7 and has lost three of five. "
+  "72.08 is his lowest of the season, and a man with a 1503.92 season optimal has no business near that number."),
 ]
 # ---------------------------------------------------------------------------
 # THE ROUGHNECKS CORNER — recurring feature, do not drop.
@@ -128,32 +125,51 @@ STORIES = [
 # Set CALLOUT = None only if the feature is explicitly retired.
 # ---------------------------------------------------------------------------
 CALLOUT = ("&#129746;","The Roughnecks corner","By request",
- "Joe scored <b>97.86</b>, his best in six weeks, got <b>37.50 out of DeVonta Smith</b> &mdash; the "
- "fourth-highest score anyone posted all week &mdash; set 89.6% of his optimal lineup, and lost by 91.26. "
- "Because the man opposite him put up <b>the highest score in the history of this league</b>. "
- "There is no lesson here and nothing he could have done. You can play your best football in six weeks and "
- "still be the answer to a trivia question. "
- "He is 2&ndash;10 and has now had <b>1414.24</b> points thrown at him, nearly seventy more than anyone else has "
- "faced. The corner has run out of ways to say this is unfair, so it will simply say it again: this is unfair.")
+ "<p>Taylor beat Joe <b>84.30 to 70.40</b> and that is eleven defeats in thirteen. "
+ "Joe set 88.1% of his lineup, which is not the problem; the problem is that his best possible score this "
+ "week was 79.90 and it would still have lost. "
+ "He has now had <b>1498.54</b> points thrown at him, fourteen more than anyone else in the "
+ "league has faced, and this week his career average dipped under a hundred for the first time, to "
+ "<b>99.32</b>. "
+ "The corner has said all season that the fixtures were doing this to him. They are still doing it. "
+ "Two games left, and the only thing still available is spoiling somebody else&rsquo;s season. "
+ "Armstrong is next. Go and ruin it.</p>")
+SELLOUT = ("&#128184;","The sellout watch","New this week",
+ '<p>A new section, by request of the man it is about. Sam is <b>6&ndash;7</b>. Three weeks ago he mortgaged '
+ '2027 to win now. Here is the now.</p>'
+ '<div class="sledger">'
+ '<span class="sl">Players Sam sent Greg have scored</span><span class="sv">83.72</span>'
+ '<span class="sl">Players Sam got back have scored</span><span class="sv">57.18</span>'
+ '<span class="sl net">The deal, so far</span><span class="sv net">&minus;26.54</span>'
+ '</div>'
+ '<p>It was 12.50 underwater last week. It has <b>more than doubled in seven days</b>. '
+ 'And the man he sold, <b>Brock Purdy, posted 29.32 on Sunday &mdash; the second-highest score in the entire '
+ 'league</b> &mdash; in Greg&rsquo;s lineup, while Greg climbed to 10&ndash;3 and first place. '
+ 'Sam has lost two straight since.</p>'
+ '<p>Here is the genuinely humbling part. Sam set <b>97.0% of his optimal lineup this week, fourth-best in '
+ 'the league</b>. He is managing fine. There is simply less to manage. He traded the points away and kept '
+ 'the decisions.</p>'
+ '<p>And it did not start with the trade. Over three seasons Sam is <b>17&ndash;24</b>, tenth of twelve on '
+ 'wins, ninth of twelve on lineup efficiency, and has abandoned <b>556.6</b> points on his own bench, the '
+ 'fourth-most in the league. The trade did not make him bad at this. It removed the alibi.</p>')
 NEXTWEEK = [
- ("maxhagler","Kids College Funds","Max 10&ndash;2 vs Armstrong 8&ndash;4",
-  "First against third, cross-class, a week after Max scored 189.12. Armstrong has just added Amon-Ra "
-  "St. Brown, who has scored 18.10 since. Max has a season optimal of <b>1773.44</b>, two hundred and "
-  "thirty-four clear of the field. Somebody has to slow him down and nobody has."),
- ("Cooking With Friends","Uncle Rico","Detrick 5&ndash;7 vs Greg 9&ndash;3",
-  "Greg ran a <b>perfect lineup</b> last week while beating Sam with Sam&rsquo;s own wide receiver. "
-  "He is 9&ndash;3 and now holds Sam&rsquo;s first two picks of 2027 and a ninth from Scott. Detrick is 5&ndash;7 and has quietly "
-  "won two of three. Cross-class, with the series level at 63&ndash;63."),
- ("The Skin","Win One for the Lipper","Sam 6&ndash;6 vs Tom 4&ndash;8",
-  "Sam is 6&ndash;6 and out of picks to sell. Tom has just posted 37.46, the second-lowest score ever "
-  "recorded in this league, and somehow still has four wins. Cross-class, and on current form genuinely "
-  "difficult to call, which says more about Sam than about Tom."),
- ("Table Smashers","Team bxkeegan","Tyler 6&ndash;6 vs Brian 6&ndash;6",
-  "Identical records, opposite styles. Tyler just won by 1.46 against a perfect lineup; Brian has the fewest "
-  "points of any team on .500 at 1111.78 and keeps hanging around. Cross-class, and one of them leaves "
-  "the week with a losing record."),
+ ("The Skin","scert","Sam 6&ndash;7 vs Scott 4&ndash;9",
+  "The two saddest stories in the league, cross-class, with &rsquo;11 three clear. Sam has lost two straight "
+  "and has no picks left to trade. Scott is 4&ndash;9 despite scoring <b>1282.18</b>, more than two teams "
+  "with better records, and has conceded 1484.00. Somebody has to win it. Neither looks like they want to."),
+ ("vaught12","Uncle Rico","Taylor 7&ndash;6 vs Greg 10&ndash;3",
+  "Cross-class and it matters: &rsquo;11 lead 67&ndash;64 and three cross-class games next week. "
+  "Greg is tied for first and has the fewest points against in the league. "
+  "Taylor has won two of four and nobody has noticed."),
+ ("Table Smashers","maxhagler","Tyler 6&ndash;7 vs Max 10&ndash;3",
+  "Max has just lost by 0.66 with twenty points on his bench; Tyler has just set the worst lineup of the "
+  "week. Both &rsquo;12, so the rivalry sits this one out, which is probably a mercy given how &rsquo;12 "
+  "played on Sunday."),
+ ("Kids College Funds","Roughnecks","Armstrong 9&ndash;4 vs Joe 2&ndash;11",
+  "Armstrong has just beaten the best team in the league by 0.66 and is 9&ndash;4. Joe is 2&ndash;11 with "
+  "nothing to play for but damage. The corner has already told him what to do about it."),
 ]
-CLASS_WK=(2,1); CLASS_PPG=(124.23,97.06); CLASS_SEASON=(22,16); CLASS_ALLTIME=(63,63)
+CLASS_WK=(1,4); CLASS_PPG=(92.30,103.75); CLASS_SEASON=(23,20); CLASS_ALLTIME=(64,67)
 
 
 # Class-war captions are DERIVED, never typed. A hardcoded "gap is down to four"
@@ -238,6 +254,10 @@ dud_rows="".join(f'<li><span class="pv bad">{p:.2f}</span><span class="pn">{n} <
 callout_html=(f'<aside class="callout"><div class="coh"><span class="coi">{CALLOUT[0]}</span>'
  f'<span class="cot">{CALLOUT[1]}</span><span class="cok">{CALLOUT[2]}</span></div>'
  f'<p>{CALLOUT[3]}</p></aside>') if CALLOUT else ""
+# The sellout watch. Optional: set SELLOUT = None in a week with nothing to add.
+sellout_html=(f'<aside class="callout sellout"><div class="coh"><span class="coi">{SELLOUT[0]}</span>'
+ f'<span class="cot">{SELLOUT[1]}</span><span class="cok">{SELLOUT[2]}</span></div>'
+ f'{SELLOUT[3]}</aside>') if SELLOUT else ""
 nextweek_html="".join(
  f'<div class="nw"><div class="nwh"><span class="nwt c{cls(a)}">{a}</span>'
  f'<span class="nwv">v</span><span class="nwt c{cls(b)}">{b}</span>'
@@ -385,6 +405,14 @@ th{{font-size:10px; letter-spacing:.07em; text-transform:uppercase; color:var(--
 .cot{{font-family:"Big Shoulders Display","Arial Narrow",sans-serif; font-weight:800; font-size:23px; letter-spacing:.01em}}
 .cok{{font-family:"IBM Plex Mono",monospace; font-size:9.5px; font-weight:600; letter-spacing:.14em;
   text-transform:uppercase; color:var(--ink-3)}}
+.callout.sellout{{border-left-color:var(--c12)}}
+.callout.sellout .cot{{color:var(--c12)}}
+.sledger{{display:grid; grid-template-columns:1fr auto; gap:3px 14px; margin:12px 0 10px;
+  font-family:"IBM Plex Mono",monospace; font-size:12.5px}}
+.sledger .sl{{color:var(--ink-3)}}
+.sledger .sv{{text-align:right; font-variant-numeric:tabular-nums; color:var(--ink-2)}}
+.sledger .net{{border-top:1px solid var(--rule-strong); padding-top:5px; margin-top:3px; font-weight:600}}
+.sledger .net.sv{{color:var(--c12)}}
 .callout p{{margin:0; font-size:16px; color:var(--ink-2); max-width:64ch}}
 .nw{{border-left:3px solid var(--rule-strong); padding:2px 0 2px 18px; margin:0 0 20px}}
 .nw:nth-of-type(odd){{border-left-color:var(--c11)}}
@@ -436,6 +464,7 @@ footer{{margin-top:48px; padding-top:16px; border-top:1px solid var(--rule);
   <h2 class="disp">The week in four parts</h2>
   {story_html}
   {callout_html}
+  {sellout_html}
 
   <h2 class="disp">Standings</h2>
   <p class="cap">Season to date &middot; Optimal is what every lineup would have scored if perfectly set</p>
