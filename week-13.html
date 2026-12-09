@@ -150,6 +150,11 @@ footer{margin-top:48px; padding-top:16px; border-top:1px solid var(--rule);
   th{font-size:9px; letter-spacing:.04em}
   td:first-child{max-width:118px; overflow:hidden; text-overflow:ellipsis}
 
+  /* The standings table stays a table - stacking twelve rows would be worse -
+     but it overflowed by 59px, hiding the Optimal column. Tighten it to fit. */
+  .tablewrap:not(.stack) th,.tablewrap:not(.stack) td{padding:6px 6px; font-size:10.5px}
+  .tablewrap:not(.stack) td:first-child{max-width:94px}
+
   /* Wide tables become one card per row. Without this the columns that carry
      the meaning scroll off the right edge of a phone and are never seen. */
   .tablewrap.stack{border:none; border-radius:0; overflow-x:visible}
