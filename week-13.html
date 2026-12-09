@@ -149,6 +149,37 @@ footer{margin-top:48px; padding-top:16px; border-top:1px solid var(--rule);
   th,td{padding:6px 7px}
   th{font-size:9px; letter-spacing:.04em}
   td:first-child{max-width:118px; overflow:hidden; text-overflow:ellipsis}
+
+  /* Wide tables become one card per row. Without this the columns that carry
+     the meaning scroll off the right edge of a phone and are never seen. */
+  .tablewrap.stack{border:none; border-radius:0; overflow-x:visible}
+  .tablewrap.stack thead{display:none}
+  .tablewrap.stack table,.tablewrap.stack tbody,.tablewrap.stack tr,.tablewrap.stack td{
+    display:block; width:auto}
+  .tablewrap.stack table{font-size:13px}
+  .tablewrap.stack tr{background:var(--surface-2); border:1px solid var(--rule);
+    border-radius:3px; padding:13px 15px; margin:0 0 9px}
+  .tablewrap.stack td{border:none; padding:0; white-space:normal;
+    max-width:none; overflow:visible; text-overflow:clip}
+
+  table.pf td.pf-s{margin-bottom:8px}
+  table.pf td.pf-t{font-size:16.5px; margin-bottom:4px}
+  table.pf td.pf-r,table.pf td.pf-p{display:inline; font-size:12px; color:var(--ink-3)}
+  table.pf td.pf-r::after{content:" · "}
+  table.pf td.pf-p::after{content:" pts for"}
+  table.pf td.pf-n{margin-top:9px; font-size:14px; color:var(--ink-2)}
+  tr.pf-out td{opacity:1}
+  tr.pf-out{opacity:.62}
+
+  table.trades tr.twk{background:none; border:none; border-radius:0;
+    padding:0; margin:16px 0 7px}
+  table.trades tr.twk td{font-size:9.5px; padding:0}
+  table.trades td.tm{font-size:15.5px; margin-bottom:5px}
+  table.trades td.tg{margin-bottom:6px; font-size:13px}
+  table.trades td.tp{text-align:left; font-size:13px}
+  table.trades td.tp::before{content:"Points since: "; color:var(--ink-3)}
+  table.trades td.tk{margin-top:3px}
+  table.trades td.tk::before{content:"Picks in: "}
 }
 </style>
 </head>
@@ -161,7 +192,7 @@ footer{margin-top:48px; padding-top:16px; border-top:1px solid var(--rule);
 
   <h2 class="disp">The playoff picture</h2>
   <p class="sub-h">Six of the twelve go through, seeded on record with points for breaking ties. Week 14 is the last regular-season week; the playoffs start in week 15. <b>Four teams are already in, four are already out, and four are left fighting over two places.</b></p>
-  <div class="tablewrap"><table class="pf">
+  <div class="tablewrap stack"><table class="pf">
     <thead><tr><th scope="col">Status</th><th scope="col">Team</th><th scope="col">W&ndash;L</th><th scope="col">Points for</th><th scope="col">What it needs</th></tr></thead>
     <tbody><tr class="pf-in"><td class="pf-s"><span class="pf-chip pf-in">In</span></td><td class="pf-t c12">maxhagler</td><td class="pf-r">10&ndash;3</td><td class="pf-p">1631.00</td><td class="pf-n">Clinched. Top seed unless Greg wins and he does not &mdash; and he is 219 points clear on the tiebreak anyway.</td></tr><tr class="pf-in"><td class="pf-s"><span class="pf-chip pf-in">In</span></td><td class="pf-t c11">Uncle Rico</td><td class="pf-r">10&ndash;3</td><td class="pf-p">1411.96</td><td class="pf-n">Clinched. Level with Max on record, behind on points for, so the top seed needs results.</td></tr><tr class="pf-in"><td class="pf-s"><span class="pf-chip pf-in">In</span></td><td class="pf-t c11">Kids College Funds</td><td class="pf-r">9&ndash;4</td><td class="pf-p">1418.54</td><td class="pf-n">Clinched. Nobody below can reach nine wins.</td></tr><tr class="pf-in"><td class="pf-s"><span class="pf-chip pf-in">In</span></td><td class="pf-t c11">YoSoyFiesta</td><td class="pf-r">7&ndash;6</td><td class="pf-p">1461.54</td><td class="pf-n">In, barring absurdity. Even at 7&ndash;7 he is <b>99.70 points of tiebreak clear</b> of Sam, the nearest side that can draw level on record.</td></tr><tr class="pf-bubble"><td class="pf-s"><span class="pf-chip pf-bubble">Bubble</span></td><td class="pf-t c12">vaught12</td><td class="pf-r">7&ndash;6</td><td class="pf-p">1336.58</td><td class="pf-n"><b>Beat Greg and he is in.</b> Lose and he needs Sam and Tyler to slip, because both are above him on points for.</td></tr><tr class="pf-bubble"><td class="pf-s"><span class="pf-chip pf-bubble">Bubble</span></td><td class="pf-t c11">Team bxkeegan</td><td class="pf-r">7&ndash;6</td><td class="pf-p">1210.12</td><td class="pf-n"><b>Beat Dan and he is in.</b> Lose and it gets bleak: 1210.12 is the lowest of the four, so every tie goes against him.</td></tr><tr class="pf-bubble"><td class="pf-s"><span class="pf-chip pf-bubble">Bubble</span></td><td class="pf-t c12">The Skin</td><td class="pf-r">6&ndash;7</td><td class="pf-p">1361.84</td><td class="pf-n"><b>Must beat Scott.</b> Then he is in unless <b>both</b> Taylor and Brian win. Highest points for of anyone outside the six.</td></tr><tr class="pf-bubble"><td class="pf-s"><span class="pf-chip pf-bubble">Bubble</span></td><td class="pf-t c12">Table Smashers</td><td class="pf-r">6&ndash;7</td><td class="pf-p">1360.62</td><td class="pf-n"><b>Must beat Max</b>, the league leader. Then he needs Sam to lose, or both Taylor and Brian to lose.</td></tr><tr class="pf-out"><td class="pf-s"><span class="pf-chip pf-out">Out</span></td><td class="pf-t c12">Cooking With Friends</td><td class="pf-r">5&ndash;8</td><td class="pf-p">1356.76</td><td class="pf-n">Eliminated. Six wins cannot catch six teams already guaranteed seven.</td></tr><tr class="pf-out"><td class="pf-s"><span class="pf-chip pf-out">Out</span></td><td class="pf-t c11">Win One for the Lipper</td><td class="pf-r">5&ndash;8</td><td class="pf-p">1043.94</td><td class="pf-n">Eliminated.</td></tr><tr class="pf-out"><td class="pf-s"><span class="pf-chip pf-out">Out</span></td><td class="pf-t c11">scert</td><td class="pf-r">4&ndash;9</td><td class="pf-p">1282.18</td><td class="pf-n">Eliminated, with 1282.18 scored &mdash; more than two teams who finish above him.</td></tr><tr class="pf-out"><td class="pf-s"><span class="pf-chip pf-out">Out</span></td><td class="pf-t c11">Roughnecks</td><td class="pf-r">2&ndash;11</td><td class="pf-p">1070.26</td><td class="pf-n">Eliminated a while ago. Playing for damage, as the corner has already instructed.</td></tr></tbody>
   </table></div>
@@ -243,7 +274,7 @@ footer{margin-top:48px; padding-top:16px; border-top:1px solid var(--rule);
 
   <h2 class="disp">The trade ledger</h2>
   <p class="sub-h">Every completed trade this season, and what each side has actually scored since the week it went through. Picks are listed, not priced &mdash; though two of them are going to hurt.</p>
-  <div class="tablewrap"><table class="trades">
+  <div class="tablewrap stack"><table class="trades">
     <thead><tr><th scope="col">Manager</th><th scope="col">Received</th><th scope="col">Pts since</th><th scope="col">Picks in</th></tr></thead>
     <tbody><tr class="twk"><td colspan="4">Week 1</td></tr><tr class="tl"><td class="tm">Armstrong</td><td class="tg">&mdash;</td><td class="tp">0.00</td><td class="tk">2026 R9; 2026 R10</td></tr><tr class="tl"><td class="tm">Dan</td><td class="tg">&mdash;</td><td class="tp">0.00</td><td class="tk">2026 R11; 2026 R8</td></tr><tr class="twk"><td colspan="4">Week 8</td></tr><tr class="tw"><td class="tm">Max</td><td class="tg">Sam LaPorta (TE); George Pickens (WR); Vikings (DEF)</td><td class="tp">170.30</td><td class="tk">2027 R11; 2027 R14</td></tr><tr class="tl"><td class="tm">Joe</td><td class="tg">Keon Coleman (WR); TreVeyon Henderson (RB); Browns (DEF)</td><td class="tp">8.40</td><td class="tk">2027 R4; 2027 R6</td></tr><tr class="twk"><td colspan="4">Week 11</td></tr><tr class="tl"><td class="tm">Sam</td><td class="tg">Garrett Wilson (WR)</td><td class="tp">14.80</td><td class="tk">&mdash;</td></tr><tr class="tw"><td class="tm">Greg</td><td class="tg">Mike Evans (WR)</td><td class="tp">32.20</td><td class="tk">2027 R3</td></tr><tr class="twk"><td colspan="4">Week 11</td></tr><tr class="tl"><td class="tm">Sam</td><td class="tg">Josh Allen (QB)</td><td class="tp">42.38</td><td class="tk">&mdash;</td></tr><tr class="tw"><td class="tm">Greg</td><td class="tg">Brock Purdy (QB)</td><td class="tp">51.52</td><td class="tk">2027 R2</td></tr><tr class="twk"><td colspan="4">Week 12</td></tr><tr class="tl"><td class="tm">Sam</td><td class="tg">&mdash;</td><td class="tp">0.00</td><td class="tk">2027 R14; 2027 R15</td></tr><tr class="tl"><td class="tm">Greg</td><td class="tg">&mdash;</td><td class="tp">0.00</td><td class="tk">&mdash;</td></tr><tr class="twk"><td colspan="4">Week 12</td></tr><tr class="tl"><td class="tm">Scott</td><td class="tg">Rico Dowdle (RB)</td><td class="tp">5.70</td><td class="tk">2027 R5</td></tr><tr class="tw"><td class="tm">Greg</td><td class="tg">Kenneth Walker III (RB)</td><td class="tp">17.50</td><td class="tk">2027 R9</td></tr><tr class="twk"><td colspan="4">Week 12</td></tr><tr class="tl"><td class="tm">Tyler</td><td class="tg">Bhayshul Tuten (RB)</td><td class="tp">0.00</td><td class="tk">2027 R2</td></tr><tr class="tw"><td class="tm">Armstrong</td><td class="tg">Amon-Ra St. Brown (WR)</td><td class="tp">27.20</td><td class="tk">2027 R4</td></tr></tbody>
   </table></div>

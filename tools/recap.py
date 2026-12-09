@@ -305,7 +305,7 @@ if PLAYOFFS:
         for st, tm, rec, pf, path in _rows)
     playoffs_html = (
         f'  <h2 class="disp">{_h}</h2>\n  {_intro}\n'
-        '  <div class="tablewrap"><table class="pf">\n'
+        '  <div class="tablewrap stack"><table class="pf">\n'
         '    <thead><tr><th scope="col">Status</th><th scope="col">Team</th>'
         '<th scope="col">W&ndash;L</th><th scope="col">Points for</th>'
         '<th scope="col">What it needs</th></tr></thead>\n'
@@ -353,7 +353,7 @@ if TRADES:
         '  <p class="sub-h">Every completed trade this season, and what each side has actually '
         'scored since the week it went through. Picks are listed, not priced &mdash; '
         'though two of them are going to hurt.</p>\n'
-        '  <div class="tablewrap"><table class="trades">\n'
+        '  <div class="tablewrap stack"><table class="trades">\n'
         '    <thead><tr><th scope="col">Manager</th><th scope="col">Received</th>'
         '<th scope="col">Pts since</th><th scope="col">Picks in</th></tr></thead>\n'
         '    <tbody>' + "".join(rows) + '</tbody>\n  </table></div>\n'
@@ -514,6 +514,37 @@ footer{{margin-top:48px; padding-top:16px; border-top:1px solid var(--rule);
   th,td{{padding:6px 7px}}
   th{{font-size:9px; letter-spacing:.04em}}
   td:first-child{{max-width:118px; overflow:hidden; text-overflow:ellipsis}}
+
+  /* Wide tables become one card per row. Without this the columns that carry
+     the meaning scroll off the right edge of a phone and are never seen. */
+  .tablewrap.stack{{border:none; border-radius:0; overflow-x:visible}}
+  .tablewrap.stack thead{{display:none}}
+  .tablewrap.stack table,.tablewrap.stack tbody,.tablewrap.stack tr,.tablewrap.stack td{{
+    display:block; width:auto}}
+  .tablewrap.stack table{{font-size:13px}}
+  .tablewrap.stack tr{{background:var(--surface-2); border:1px solid var(--rule);
+    border-radius:3px; padding:13px 15px; margin:0 0 9px}}
+  .tablewrap.stack td{{border:none; padding:0; white-space:normal;
+    max-width:none; overflow:visible; text-overflow:clip}}
+
+  table.pf td.pf-s{{margin-bottom:8px}}
+  table.pf td.pf-t{{font-size:16.5px; margin-bottom:4px}}
+  table.pf td.pf-r,table.pf td.pf-p{{display:inline; font-size:12px; color:var(--ink-3)}}
+  table.pf td.pf-r::after{{content:" · "}}
+  table.pf td.pf-p::after{{content:" pts for"}}
+  table.pf td.pf-n{{margin-top:9px; font-size:14px; color:var(--ink-2)}}
+  tr.pf-out td{{opacity:1}}
+  tr.pf-out{{opacity:.62}}
+
+  table.trades tr.twk{{background:none; border:none; border-radius:0;
+    padding:0; margin:16px 0 7px}}
+  table.trades tr.twk td{{font-size:9.5px; padding:0}}
+  table.trades td.tm{{font-size:15.5px; margin-bottom:5px}}
+  table.trades td.tg{{margin-bottom:6px; font-size:13px}}
+  table.trades td.tp{{text-align:left; font-size:13px}}
+  table.trades td.tp::before{{content:"Points since: "; color:var(--ink-3)}}
+  table.trades td.tk{{margin-top:3px}}
+  table.trades td.tk::before{{content:"Picks in: "}}
 }}
 </style>
 </head>
