@@ -519,6 +519,9 @@ footer{{margin-top:48px; padding-top:16px; border-top:1px solid var(--rule);
      but it overflowed by 59px, hiding the Optimal column. Tighten it to fit. */
   .tablewrap:not(.stack) th,.tablewrap:not(.stack) td{{padding:6px 6px; font-size:10.5px}}
   .tablewrap:not(.stack) td:first-child{{max-width:94px}}
+  /* The real constraint is the header text: th is nowrap, so 'Points against'
+     sets a floor on that column. Let the headers wrap to two lines instead. */
+  .tablewrap:not(.stack) th{{white-space:normal; line-height:1.15; vertical-align:bottom}}
 
   /* Wide tables become one card per row. Without this the columns that carry
      the meaning scroll off the right edge of a phone and are never seen. */
