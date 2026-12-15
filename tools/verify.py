@@ -189,17 +189,58 @@ def main():
             check("%.2f" % actual == "%.2f" % float(val), "%s %s started by %s" % (name, val, team))
 
     # 6 next week
-    print("\n6. NEXT WEEK PREVIEW")
-    nxt = {frozenset((TEAM[a["roster_id"]], TEAM[b["roster_id"]])) for a, b in pairs(LEAGUE, week + 1)}
+    # A page either previews next week's fixtures or -- in the last regular
+    # season week, where the "fixtures" Sleeper still serves are a slate that
+    # will never be played -- carries the playoff bracket instead. Exactly one
+    # of the two must be there, and whichever it is gets checked properly.
+    print("\n6. NEXT ROUND")
     tail = raw[raw.find(">Next week<"):] if ">Next week<" in raw else ""
     prev = re.findall(r'<span class="nwt c[^"]*">([^<]+)</span>\s*<span class="nwv">v</span>\s*'
                       r'<span class="nwt c[^"]*">([^<]+)</span>', tail)
-    check(len(prev) > 0, "found %d previewed matchups (0 would mean this check is dead)" % len(prev))
-    for a, b in prev:
-        a, b = html.unescape(a).strip(), html.unescape(b).strip()
-        check(frozenset((a, b)) in nxt, "previewed %s v %s is a real week %d matchup" % (a, b, week + 1))
-    xn = sum(1 for p in nxt for a, b in [tuple(p)] if NAME2CLS.get(a) != NAME2CLS.get(b))
-    print("  INFO  week %d has %d cross-class game(s) of %d" % (week + 1, xn, len(nxt)))
+    has_bracket = 'class="bkcols"' in raw
+    check(bool(prev) != has_bracket,
+          "page carries either a fixture preview or a bracket, not both and not neither "
+          "(preview rows=%d, bracket=%s)" % (len(prev), has_bracket))
+
+    if prev:
+        nxt = {frozenset((TEAM[a["roster_id"]], TEAM[b["roster_id"]]))
+               for a, b in pairs(LEAGUE, week + 1)}
+        check(len(prev) > 0, "found %d previewed matchups (0 would mean this check is dead)" % len(prev))
+        for a, b in prev:
+            a, b = html.unescape(a).strip(), html.unescape(b).strip()
+            check(frozenset((a, b)) in nxt,
+                  "previewed %s v %s is a real week %d matchup" % (a, b, week + 1))
+        xn = sum(1 for p in nxt for a, b in [tuple(p)] if NAME2CLS.get(a) != NAME2CLS.get(b))
+        print("  INFO  week %d has %d cross-class game(s) of %d" % (week + 1, xn, len(nxt)))
+
+    if has_bracket:
+        wb = api("league/%s/winners_bracket" % LEAGUE)
+        # seeds are derived here from the API's own season totals, independently
+        # of whatever the page claims: record first, points for breaking ties
+        seeds = [TEAM[r] for r, _v in
+                 sorted(season.items(), key=lambda kv: (-kv[1][0], -kv[1][2]))]
+        rid2t = dict(TEAM)
+        # every tie Sleeper lists must appear on the page, in the page's own markup
+        ties = re.findall(r'<div class="bks"><span class="bksd">(\d+)</span>'
+                          r'<span class="bkt c[^"]*">([^<]+)</span>', raw)
+        onpage = {html.unescape(t).strip(): int(sd) for sd, t in ties}
+        for m in wb:
+            for k in ("t1", "t2"):
+                if m.get(k):
+                    nm = rid2t[m[k]]
+                    check(nm in onpage, "bracket team %s appears on the page" % nm)
+                    want = seeds.index(nm) + 1
+                    check(onpage.get(nm) == want,
+                          "%s is shown as seed %s (standings say %d)" % (nm, onpage.get(nm), want))
+        field = {rid2t[m[k]] for m in wb for k in ("t1", "t2") if m.get(k)}
+        check(field == set(seeds[:6]),
+              "bracket field is exactly the top six of the standings")
+        check(len(onpage) == 6, "page shows %d seeded teams (expected 6)" % len(onpage))
+        # nobody outside the six may be shown with a seed
+        for nm in onpage:
+            check(nm in field, "%s is in the bracket (not an invented seed)" % nm)
+        print("  INFO  bracket verified against Sleeper: %s" %
+              ", ".join("%d %s" % (onpage[t], t) for t in sorted(onpage, key=onpage.get)))
 
     # 7 class war
     print("\n7. CLASS WAR")

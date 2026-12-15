@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Week 14 &mdash; EX Champions League</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --surface:#131519; --surface-2:#1B1E24;
+  --ink:#EDEFF3; --ink-2:#A8AEBA; --ink-3:#757C89;
+  --rule:#2A2E36; --rule-strong:#3A3F49;
+  --c11:#4884CE; --c12:#C08A1E;
+  --c11-wash:#1A2533; --c12-wash:#2A2313;
+  --good:#4884CE; --bad:#C08A1E;
+}
+*{box-sizing:border-box}
+body{background:var(--surface); color:var(--ink);
+  font-family:"Newsreader",Georgia,serif; font-size:17px; line-height:1.55; margin:0;
+  padding-block:44px 64px; padding-left:20px; padding-right:20px; -webkit-font-smoothing:antialiased}
+.wrap{max-width:880px; margin:0 auto}
+.disp{font-family:"Big Shoulders Display","Arial Narrow",sans-serif; font-weight:800; line-height:.92}
+.eyebrow,.gp,.gd,.gm,.gt,.sk,.ev,.el,.en,.pv,.pt,.pp,table,.cap,footer,.back
+  {font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+a.back{display:inline-block; font-size:11px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--ink-3); text-decoration:none; margin-bottom:22px; border-bottom:1px solid var(--rule); padding-bottom:3px}
+a.back:hover{color:var(--ink-2)}
+.eyebrow{font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-3); margin:0 0 12px}
+h1.disp{font-size:clamp(56px,13vw,104px); margin:0}
+.sub{font-size:18px; color:var(--ink-2); margin:16px 0 0; max-width:56ch;
+  border-left:2px solid var(--rule-strong); padding-left:16px}
+h2.disp{font-size:26px; margin:46px 0 12px; letter-spacing:.02em}
+.games{list-style:none; margin:0; padding:0}
+li.g{display:grid; grid-template-columns:1fr auto 34px 1fr auto 62px; gap:10px; align-items:baseline;
+  padding:12px 0; border-bottom:1px solid var(--rule)}
+li.g.cross{background:linear-gradient(90deg,transparent,rgba(72,132,206,.05))}
+.gt{font-size:14px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.gt.l{color:var(--ink-3)!important; font-weight:400}
+.gp{font-size:15px; font-weight:600; font-variant-numeric:tabular-nums}
+.gp.l{color:var(--ink-3); font-weight:400}
+.gd{font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3); text-align:center}
+.gm{font-size:12px; color:var(--ink-3); text-align:right; font-variant-numeric:tabular-nums}
+.c11{color:var(--c11)} .c12{color:var(--c12)} .cx{color:var(--ink)}
+.story{border-left:3px solid var(--rule-strong); padding:2px 0 2px 18px; margin:0 0 26px}
+.story:nth-child(1){border-left-color:var(--c11)}
+.story:nth-child(2){border-left-color:var(--c12)}
+.story:nth-child(3){border-left-color:var(--c11)}
+.story:nth-child(4){border-left-color:var(--c12)}
+.sh{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:7px}
+.si{font-size:17px}
+.sk{font-size:10px; font-weight:600; letter-spacing:.13em; text-transform:uppercase; color:var(--ink-3)}
+.st{font-size:15px; font-weight:600}
+.story p{margin:0; font-size:16px; color:var(--ink-2); max-width:62ch}
+.cols{display:grid; grid-template-columns:1fr 1fr; gap:18px 34px}
+.eff{list-style:none; margin:0; padding:0}
+.eff li{display:grid; grid-template-columns:132px 1fr 50px 48px; gap:10px; align-items:center;
+  padding:6px 0; border-bottom:1px solid var(--rule)}
+.en{font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ebar{height:8px; background:var(--surface-2); border-radius:2px; overflow:hidden}
+.efill{display:block; height:100%}
+.efill.c11{background:var(--c11)} .efill.c12{background:var(--c12)}
+.ev{font-size:12px; font-weight:600; text-align:right; font-variant-numeric:tabular-nums}
+.el{font-size:11px; color:var(--ink-3); text-align:right; font-variant-numeric:tabular-nums}
+.plist{list-style:none; margin:0; padding:0}
+.plist li{display:grid; grid-template-columns:62px 1fr; gap:10px; align-items:baseline;
+  padding:7px 0; border-bottom:1px solid var(--rule)}
+.pv{font-size:14px; font-weight:600; font-variant-numeric:tabular-nums}
+.pv.good{color:var(--good)} .pv.bad{color:var(--bad)}
+.pn{font-size:15.5px}
+.pp{font-size:10px; color:var(--ink-3); letter-spacing:.06em}
+.pt{grid-column:2; font-size:10.5px; color:var(--ink-3); letter-spacing:.05em; text-transform:uppercase}
+td.opt{color:var(--ink-3); font-style:italic}
+.cap{font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3); margin:0 0 8px}
+table{border-collapse:collapse; width:100%; font-size:13px}
+th,td{text-align:left; padding:7px 12px; border-top:1px solid var(--rule); white-space:nowrap; font-variant-numeric:tabular-nums}
+th{font-size:10px; letter-spacing:.07em; text-transform:uppercase; color:var(--ink-3); background:var(--surface-2); font-weight:600}
+.tablewrap{border:1px solid var(--rule); border-radius:3px; overflow-x:auto}
+.war{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:12px}
+.warbox{background:var(--surface-2); border:1px solid var(--rule); border-radius:3px; padding:14px 16px}
+.wark{font-family:"IBM Plex Mono",monospace; font-size:9.5px; font-weight:600; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--ink-3)}
+.warv{font-family:"Big Shoulders Display","Arial Narrow",sans-serif; font-weight:800;
+  font-size:38px; line-height:.9; margin-top:7px; font-variant-numeric:tabular-nums}
+.warn2{font-size:13px; color:var(--ink-2); margin-top:7px}
+.dash{color:var(--ink-3); font-weight:500; font-size:.75em}
+.callout{background:var(--surface-2); border:1px solid var(--rule-strong);
+  border-left:4px solid var(--c11); border-radius:4px; padding:18px 22px; margin:6px 0 30px}
+.coh{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:8px}
+.coi{font-size:18px}
+.cot{font-family:"Big Shoulders Display","Arial Narrow",sans-serif; font-weight:800; font-size:23px; letter-spacing:.01em}
+.cok{font-family:"IBM Plex Mono",monospace; font-size:9.5px; font-weight:600; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--ink-3)}
+.callout.sellout{border-left-color:var(--c12)}
+.callout.sellout .cot{color:var(--c12)}
+.sledger{display:grid; grid-template-columns:1fr auto; gap:3px 14px; margin:12px 0 10px;
+  font-family:"IBM Plex Mono",monospace; font-size:12.5px}
+.sledger .sl{color:var(--ink-3)}
+.sledger .sv{text-align:right; font-variant-numeric:tabular-nums; color:var(--ink-2)}
+.sledger .net{border-top:1px solid var(--rule-strong); padding-top:5px; margin-top:3px; font-weight:600}
+.sledger .net.sv{color:var(--c12)}
+.callout p{margin:0; font-size:16px; color:var(--ink-2); max-width:64ch}
+.nw{border-left:3px solid var(--rule-strong); padding:2px 0 2px 18px; margin:0 0 20px}
+.nw:nth-of-type(odd){border-left-color:var(--c11)}
+.nw:nth-of-type(even){border-left-color:var(--c12)}
+.nwh{display:flex; align-items:baseline; gap:9px; flex-wrap:wrap; margin-bottom:6px}
+.nwt{font-size:15px; font-weight:600}
+.nwv{font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3)}
+.nwr{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.05em; color:var(--ink-3)}
+.nw p{margin:0; font-size:16px; color:var(--ink-2); max-width:62ch}
+table.pf td.pf-t{font-weight:600; white-space:nowrap}
+table.pf td.pf-r,table.pf td.pf-p{font-family:"IBM Plex Mono",monospace; font-variant-numeric:tabular-nums; white-space:nowrap}
+table.pf td.pf-p{text-align:right; color:var(--ink-3)}
+table.pf td.pf-n{color:var(--ink-2); font-size:13.5px}
+table.pf td.pf-s{width:1%}
+.pf-chip{display:inline-block; font-family:"IBM Plex Mono",monospace; font-size:9px; font-weight:600;
+  letter-spacing:.12em; text-transform:uppercase; padding:3px 7px; border-radius:2px; white-space:nowrap}
+.pf-chip.pf-in{background:#1d3324; color:#6fd48b}
+.pf-chip.pf-bubble{background:#3a2f16; color:var(--c12)}
+.pf-chip.pf-out{background:#2a2126; color:#9a7079}
+tr.pf-out td{opacity:.6}
+.pf-note{font-size:14.5px; color:var(--ink-2); max-width:64ch; margin:14px 0 0;
+  border-left:2px solid var(--rule-strong); padding-left:14px}
+.bkcols{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:20px 0 4px}
+.bkrh{font-family:"IBM Plex Mono",monospace; font-size:9.5px; font-weight:600;
+  letter-spacing:.13em; text-transform:uppercase; color:var(--ink-3);
+  margin:0 0 10px; padding-bottom:6px; border-bottom:1px solid var(--rule);
+  display:flex; justify-content:space-between; gap:8px; align-items:baseline}
+.bkrh span{color:#5D646F; letter-spacing:.08em}
+.bk{background:var(--surface-2); border:1px solid var(--rule); border-radius:3px;
+  padding:10px 12px; margin:0 0 9px}
+.bk.bye{border-style:dashed; background:none}
+.bk.fin{border-color:var(--rule-strong)}
+.bks{display:flex; align-items:baseline; gap:9px}
+.bks+.bks{border-top:1px solid var(--rule); margin-top:6px; padding-top:7px}
+.bksd{font-family:"IBM Plex Mono",monospace; font-size:10px; font-weight:600;
+  color:var(--ink-3); min-width:12px}
+.bkt{font-size:14.5px; font-weight:600; flex:1; min-width:0;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.bks.tbd .bkt{font-weight:400; font-size:12.5px; color:var(--ink-3); white-space:normal}
+.bkr{font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--ink-3);
+  font-variant-numeric:tabular-nums}
+.bkbye{font-family:"IBM Plex Mono",monospace; font-size:9px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--c12)}
+table.trades td.tm{font-weight:600; white-space:nowrap}
+table.trades td.tg{color:var(--ink-2); font-size:13px}
+table.trades td.tp{font-family:"IBM Plex Mono",monospace; font-variant-numeric:tabular-nums; text-align:right}
+table.trades td.tk{font-family:"IBM Plex Mono",monospace; font-size:10px; color:var(--ink-3); white-space:nowrap}
+table.trades tr.twk td{font-family:"IBM Plex Mono",monospace; font-size:9.5px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--ink-3); padding-top:14px; border-bottom:none}
+table.trades tr.tw td.tp{color:var(--c11); font-weight:600}
+table.trades tr.tl td.tp{color:var(--ink-3)}
+.nwrest-h{font-family:"IBM Plex Mono",monospace; font-size:9.5px; font-weight:600;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3); margin:26px 0 12px}
+.nw.rest{margin-bottom:10px; padding-top:0; padding-bottom:0}
+.nw.rest .nwh{margin-bottom:0}
+.nwx{font-family:"IBM Plex Mono",monospace; font-size:9px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--c12)}
+footer{margin-top:48px; padding-top:16px; border-top:1px solid var(--rule);
+  font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.05em; color:var(--ink-3); line-height:1.8}
+@media (max-width:660px){
+  .cols{grid-template-columns:1fr}
+  .war{grid-template-columns:1fr}
+  li.g{grid-template-columns:1fr auto; row-gap:2px}
+  li.g .gd{display:none} li.g .gm{grid-column:2; text-align:right}
+  .eff li{grid-template-columns:104px 1fr 46px 42px}
+  table{font-size:11px}
+  th,td{padding:6px 7px}
+  th{font-size:9px; letter-spacing:.04em}
+  td:first-child{max-width:118px; overflow:hidden; text-overflow:ellipsis}
+
+  /* The standings table stays a table - stacking twelve rows would be worse -
+     but it overflowed by 59px, hiding the Optimal column. Tighten it to fit. */
+  .tablewrap:not(.stack) th,.tablewrap:not(.stack) td{padding:6px 6px; font-size:10.5px}
+  .tablewrap:not(.stack) td:first-child{max-width:94px}
+  /* The real constraint is the header text: th is nowrap, so 'Points against'
+     sets a floor on that column. Let the headers wrap to two lines instead. */
+  .tablewrap:not(.stack) th{white-space:normal; line-height:1.15; vertical-align:bottom}
+
+  /* Wide tables become one card per row. Without this the columns that carry
+     the meaning scroll off the right edge of a phone and are never seen. */
+  .tablewrap.stack{border:none; border-radius:0; overflow-x:visible}
+  .tablewrap.stack thead{display:none}
+  .tablewrap.stack table,.tablewrap.stack tbody,.tablewrap.stack tr,.tablewrap.stack td{
+    display:block; width:auto}
+  .tablewrap.stack table{font-size:13px}
+  .tablewrap.stack tr{background:var(--surface-2); border:1px solid var(--rule);
+    border-radius:3px; padding:13px 15px; margin:0 0 9px}
+  .tablewrap.stack td{border:none; padding:0; white-space:normal;
+    max-width:none; overflow:visible; text-overflow:clip}
+
+  /* Three bracket columns side by side is 120px a column on a phone, which
+     truncates every team name. Stack the rounds instead. */
+  .bkcols{grid-template-columns:1fr; gap:22px}
+  .bkt{white-space:normal}
+
+  table.pf td.pf-s{margin-bottom:8px}
+  table.pf td.pf-t{font-size:16.5px; margin-bottom:4px}
+  table.pf td.pf-r,table.pf td.pf-p{display:inline; font-size:12px; color:var(--ink-3)}
+  table.pf td.pf-r::after{content:" · "}
+  table.pf td.pf-p::after{content:" pts for"}
+  table.pf td.pf-n{margin-top:9px; font-size:14px; color:var(--ink-2)}
+  tr.pf-out td{opacity:1}
+  tr.pf-out{opacity:.62}
+
+  table.trades tr.twk{background:none; border:none; border-radius:0;
+    padding:0; margin:16px 0 7px}
+  table.trades tr.twk td{font-size:9.5px; padding:0}
+  table.trades td.tm{font-size:15.5px; margin-bottom:5px}
+  table.trades td.tg{margin-bottom:6px; font-size:13px}
+  table.trades td.tp{text-align:left; font-size:13px}
+  table.trades td.tp::before{content:"Points since: "; color:var(--ink-3)}
+  table.trades td.tk{margin-top:3px}
+  table.trades td.tk::before{content:"Picks in: "}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">&larr; EX Champions League</a>
+  <p class="eyebrow">2026 Season &nbsp;&middot;&nbsp; Recap</p>
+  <h1 class="disp">Week 14</h1>
+  <p class="sub">Sam posts the highest score of the week to take the fifth seed on the final day; the bracket is set, and the six splits three apiece by class.</p>
+
+
+  <h2 class="disp">The bracket</h2>
+  <p class="sub-h">Six of the twelve go through, seeded on record with points for breaking every tie. Week 14 settled all of it. <b>The top two seeds sit out round one</b>; the other four play in week 15 and the winners come back to meet Max and Greg. Three rounds, one game each, no second legs. Everything below is read straight from Sleeper&rsquo;s bracket &mdash; the seeds, the ties and which half of the draw each bye lands in &mdash; and not one line of it is typed here.</p>
+  <div class="bkcols">
+    <div class="bkcol"><div class="bkrh">Round one <span>Week 15</span></div><div class="bk"><div class="bks"><span class="bksd">4</span><span class="bkt c11">YoSoyFiesta</span><span class="bkr">8&ndash;6</span></div><div class="bks"><span class="bksd">5</span><span class="bkt c12">The Skin</span><span class="bkr">7&ndash;7</span></div></div><div class="bk"><div class="bks"><span class="bksd">3</span><span class="bkt c11">Kids College Funds</span><span class="bkr">10&ndash;4</span></div><div class="bks"><span class="bksd">6</span><span class="bkt c12">vaught12</span><span class="bkr">7&ndash;7</span></div></div><div class="bk bye"><div class="bks"><span class="bksd">1</span><span class="bkt c12">maxhagler</span><span class="bkbye">Bye</span></div></div><div class="bk bye"><div class="bks"><span class="bksd">2</span><span class="bkt c11">Uncle Rico</span><span class="bkbye">Bye</span></div></div></div>
+    <div class="bkcol"><div class="bkrh">Semi-finals <span>Week 16</span></div><div class="bk"><div class="bks"><span class="bksd">1</span><span class="bkt c12">maxhagler</span><span class="bkr">11&ndash;3</span></div><div class="bks tbd"><span class="bksd">&middot;</span><span class="bkt">Winner of Kids College Funds v vaught12</span></div></div><div class="bk"><div class="bks"><span class="bksd">2</span><span class="bkt c11">Uncle Rico</span><span class="bkr">11&ndash;3</span></div><div class="bks tbd"><span class="bksd">&middot;</span><span class="bkt">Winner of YoSoyFiesta v The Skin</span></div></div></div>
+    <div class="bkcol"><div class="bkrh">Final <span>Week 17</span></div><div class="bk fin"><div class="bks tbd"><span class="bksd">&middot;</span><span class="bkt">Winner of maxhagler&rsquo;s half</span></div><div class="bks tbd"><span class="bksd">&middot;</span><span class="bkt">Winner of Uncle Rico&rsquo;s half</span></div></div></div>
+  </div>
+<section class="story"><div class="sh"><span class="si">&#9312;</span><span class="sk">Round one &middot; week 15</span><span class="st cx">YoSoyFiesta v The Skin</span></div><p>The four seed against the five, and <b>they have already met</b>: week nine, <b>Sam won it 119.08 to 106.00</b>. Since then the two have travelled in opposite directions and arrived at the same place.</p><p>Dan was <b>4&ndash;6 after week ten</b> and has won four straight to finish 8&ndash;6, with 1572.88 points &mdash; second only to Max &mdash; and three championships behind him (2015, 2019, 2024), the only three-time winner left in the draw. The other man with three, Tyler, did not qualify.</p><p>Sam arrives the other way round: <b>7&ndash;7, five losses in his last eight</b>, and then 139.84 on the final Sunday, the highest score of the week. He has the best lineup efficiency in the league and the fewest bench points, and he traded his 2027 away to be standing here. Dan averages 112.83 over the last three weeks; Sam averages 105.32. Somebody&rsquo;s season ends on Sunday.</p></section><section class="story"><div class="sh"><span class="si">&#9313;</span><span class="sk">Round one &middot; week 15</span><span class="st cx">Kids College Funds v vaught12</span></div><p>The three seed against the six, and another rematch: week four, <b>Armstrong won it 96.68 to 91.18</b>, by five and a half points.</p><p>They could not be in more different form. <b>Armstrong has won four in a row</b> to finish 10&ndash;4 with 1551.80 points, third-most in the league, and he spent the last fortnight beating Max by 0.66 and then putting 133.26 on Joe. <b>Taylor has lost three of five</b>, averages 92.09 over his last three, and qualified on Sunday by losing.</p><p>One number for Armstrong to think about, though: he has left <b>262.08 points on his bench</b> this season, second-most in the league, and his season efficiency of 85.6% is eleventh of twelve. He has been good enough to carry that. One week of it in a knockout and he is finished.</p></section><section class="story"><div class="sh"><span class="si">&#9314;</span><span class="sk">The bye &middot; top seed</span><span class="st c12">maxhagler</span></div><p>11&ndash;3, <b>1767.54 points, and a week off</b>. He scored more in this regular season than any team has managed in the three years this league has been on Sleeper, and he beat the next-best team this year by 194.66. His last three weeks: 145.27 a game.</p><p>And he has <b>never won this</b>. Six top-six finishes, a runner-up in 2022, no title. He is also the most wasteful manager in the league &mdash; <b>287.08 points left on his bench</b>, the worst figure of the twelve &mdash; which is the only crack anybody has to work with. He waits for Armstrong or Taylor.</p></section><section class="story"><div class="sh"><span class="si">&#9315;</span><span class="sk">The bye &middot; second seed</span><span class="st c11">Uncle Rico</span></div><p>Also 11&ndash;3. Second on the tiebreak, <b>250.10 points behind Max</b>, which is the single widest tiebreak gap in the field and the reason he is not top seed.</p><p>He is the <b>defending champion</b>, he started the season <b>8&ndash;0</b>, he then lost three straight, and he has won three straight since. He has conceded <b>1312.08</b>, the fewest in the league, and he has 93.95% season efficiency, second-best. He also has Sam&rsquo;s 2027 second and third-round picks in his back pocket, which he will enjoy whatever happens next. He waits for Dan or Sam.</p></section>
+  <p class="pf-note"><b>And the ones who missed.</b> Brian finished 7&ndash;7, the same record as Sam and Taylor, and goes out on points for: <b>1287.00, tenth of twelve</b>, 214.68 behind Sam. He had it in his own hands on Sunday and lost 76.88 to 111.34. Tyler misses at 6&ndash;8 having scored <b>1472.16</b>, 48.22 more than the man who took the last seed. The six who missed out play a consolation bracket of their own from week 15, in which Joe and Scott have the byes &mdash; the first thing the schedule has given Joe all year.</p>
+
+  <h2 class="disp">Scoreboard</h2>
+  <ul class="games"><li class="g cross">
+   <span class="gt w c12">The Skin</span><span class="gp w">139.84</span>
+   <span class="gd">def</span>
+   <span class="gt l c11">scert</span><span class="gp l">118.98</span>
+   <span class="gm">+20.86</span></li><li class="g">
+   <span class="gt w c12">maxhagler</span><span class="gp w">136.54</span>
+   <span class="gd">def</span>
+   <span class="gt l c12">Table Smashers</span><span class="gp l">111.54</span>
+   <span class="gm">+25.00</span></li><li class="g">
+   <span class="gt w c11">Kids College Funds</span><span class="gp w">133.26</span>
+   <span class="gd">def</span>
+   <span class="gt l c11">Roughnecks</span><span class="gp l">74.78</span>
+   <span class="gm">+58.48</span></li><li class="g">
+   <span class="gt w c11">YoSoyFiesta</span><span class="gp w">111.34</span>
+   <span class="gd">def</span>
+   <span class="gt l c11">Team bxkeegan</span><span class="gp l">76.88</span>
+   <span class="gm">+34.46</span></li><li class="g cross">
+   <span class="gt w c11">Uncle Rico</span><span class="gp w">105.48</span>
+   <span class="gd">def</span>
+   <span class="gt l c12">vaught12</span><span class="gp l">87.36</span>
+   <span class="gm">+18.12</span></li><li class="g cross">
+   <span class="gt w c11">Win One for the Lipper</span><span class="gp w">105.42</span>
+   <span class="gd">def</span>
+   <span class="gt l c12">Cooking With Friends</span><span class="gp l">94.84</span>
+   <span class="gm">+10.58</span></li></ul>
+
+  <h2 class="disp">The week in four parts</h2>
+  <section class="story"><div class="sh"><span class="si">&#128682;</span><span class="sk">Win and in, lose and out</span><span class="st c11">YoSoyFiesta</span></div><p>Dan against Brian was the only game on the slate where the winner made the playoffs and the loser did not. Both were 7&ndash;6. <b>Dan won it 111.34 to 76.88</b> and is the fourth seed; Brian finished 7&ndash;7 and is watching. What makes it worse for everybody else is where Dan came from: <b>he was 4&ndash;6 after week ten</b> and has won four straight since. He ends the regular season with <b>1572.88 points, more than anyone in the league except Max</b>, and the only three championships still left in the bracket.</p></section><section class="story"><div class="sh"><span class="si">&#127942;</span><span class="sk">Max takes the top seed, and a record with it</span><span class="st c12">maxhagler</span></div><p>Max beat Tyler <b>136.54 to 111.54</b> to finish 11&ndash;3 and first. His <b>1767.54 points are the most any team has scored in a regular season since this league moved to Sleeper</b>, 70.50 clear of Greg&rsquo;s 1697.04 in 2025 and 194.66 clear of anyone this year. Over the last three weeks he has averaged 145.27. The one thing anyone can still hold against him: he has abandoned <b>287.08 points on his own bench</b> this season, the most in the league. He is winning this comfortably and playing it badly.</p></section><section class="story"><div class="sh"><span class="si">&#128564;</span><span class="sk">Taylor qualifies without doing anything</span><span class="st c12">vaught12</span></div><p>Taylor lost <b>87.36 to 105.48</b> to Greg and went through anyway, because Brian lost as well and Tyler could not catch him. He is the sixth seed on 7&ndash;7 with <b>1423.94 points, the fewest of the six who made it</b>, and his last three weeks average <b>92.09</b>, also the lowest of the six. He has lost three of his last five. He now plays Armstrong, who has won four in a row.</p></section><section class="story"><div class="sh"><span class="si">&#127891;</span><span class="sk">&rsquo;12 win the scoring and lose the week</span><span class="st cx">The class war</span></div><p>Three cross-class games and <b>&rsquo;12 took one of them</b> &mdash; Sam over Scott &mdash; while Greg beat Taylor and Tom beat Detrick. The annoying part for &rsquo;12 is that they <b>outscored &rsquo;11 114.02 to 103.73 per team</b> and still lost the day 2&ndash;1. &rsquo;12 keep the 2026 series <b>24&ndash;22</b>; &rsquo;11 extend the all-time lead to <b>69&ndash;65</b>, four games. And the bracket splits them <b>three apiece</b>, so the rivalry decides the title too.</p></section>
+  <aside class="callout"><div class="coh"><span class="coi">&#129746;</span><span class="cot">The Roughnecks corner</span><span class="cok">By request</span></div><p><p>Armstrong beat Joe <b>133.26 to 74.78</b>, and that is 2&ndash;12 and the end of the regular season. Three things are true about his Sunday and the corner is pleased to report that one of them is genuinely good: he started <b>Bryce Young for 28.18</b>, the fifth-best individual score anyone got all week. He also started the <b>Bills defence for minus four</b>, the worst start in the league. And he set 62.4% of his lineup, the lowest mark of the twelve, leaving 45.00 on the bench. His best available was 119.78, which would have beaten eight of the other eleven teams on the day and still lost to Armstrong, which is the season in one line.</p><p>He finishes having had <b>1631.80</b> points thrown at him, more than anyone else in the league, and with 1145.04 scored. <b>Last season he scored 1642.52 and finished second.</b> Same manager, 497.48 fewer points, and a schedule that never once gave him a soft week.</p><p>Which makes the last bit almost funny. The six who missed out play a consolation bracket from week 15, and <b>Joe has a bye</b>. The fixtures have spent fourteen weeks doing this to him and have finished by giving him a week off. Take it, Joe.</p></p></aside>
+  <aside class="callout sellout"><div class="coh"><span class="coi">&#128184;</span><span class="cot">The sellout watch</span><span class="cok">Verdict pending</span></div><p>Three weeks ago Sam mortgaged 2027 to win now. On Sunday he made the playoffs. Both of those sentences are true and the second one is a great deal more fun than anything this section has had to report so far.</p><div class="sledger"><span class="sl">Players Sam sent Greg have scored</span><span class="sv">105.50</span><span class="sl">Players Sam got back have scored</span><span class="sv">100.42</span><span class="sl net">The deal, so far</span><span class="sv net">&minus;5.08</span></div><p>It was <b>26.54 underwater last week</b>. Then <b>Josh Allen posted 36.14</b> &mdash; the third-best individual score in the league &mdash; in the one game Sam had to win, and the deal closed by <b>21.46 in seven days</b>. Sam scored <b>139.84, the highest score anyone managed in week 14</b>, beat Scott, and went from seventh to fifth. The trade did exactly what it was bought to do, in the only week it absolutely had to.</p><p>Now the part that still stings. Sam finished <b>7&ndash;7</b>. And he has the <b>best lineup efficiency in the league this season &mdash; 95.17% of his optimal &mdash; and has left only 76.20 points on his bench all year, the fewest of the twelve by over twenty</b>. Nobody has managed a roster better and he finished level. That is not bad luck and it is not bad management. It is a roster that needed the trade, which is precisely why he made it.</p><p>And here is the bill. Greg, who took the other side, finished <b>11&ndash;3 as the second seed</b> and is holding <b>Sam&rsquo;s 2027 second and third-round picks</b>. What Sam got back, pick-wise, was a fourteenth and a fifteenth. <b>Three games now stand between &ldquo;he sold out and it worked&rdquo; and &ldquo;he bought Greg a draft.&rdquo;</b> Round one is Dan, who has won four straight. Go on then.</p></aside>
+
+  <h2 class="disp">Standings</h2>
+  <p class="cap">Season to date &middot; Optimal is what every lineup would have scored if perfectly set</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th scope="col">Team</th><th scope="col">Record</th><th scope="col">Points for</th><th scope="col">Points against</th><th scope="col">Optimal</th></tr></thead>
+    <tbody><tr><td class="c12">maxhagler</td><td><b>11&ndash;3</b></td><td>1767.54</td><td class="dim">1435.22</td><td class="opt">2054.62</td></tr><tr><td class="c11">Uncle Rico</td><td><b>11&ndash;3</b></td><td>1517.44</td><td class="dim">1312.08</td><td class="opt">1615.24</td></tr><tr><td class="c11">Kids College Funds</td><td><b>10&ndash;4</b></td><td>1551.80</td><td class="dim">1390.86</td><td class="opt">1813.88</td></tr><tr><td class="c11">YoSoyFiesta</td><td><b>8&ndash;6</b></td><td>1572.88</td><td class="dim">1407.38</td><td class="opt">1741.72</td></tr><tr><td class="c12">The Skin</td><td><b>7&ndash;7</b></td><td>1501.68</td><td class="dim">1478.08</td><td class="opt">1577.88</td></tr><tr><td class="c12">vaught12</td><td><b>7&ndash;7</b></td><td>1423.94</td><td class="dim">1360.06</td><td class="opt">1609.84</td></tr><tr><td class="c11">Team bxkeegan</td><td><b>7&ndash;7</b></td><td>1287.00</td><td class="dim">1335.48</td><td class="opt">1437.02</td></tr><tr><td class="c12">Table Smashers</td><td><b>6&ndash;8</b></td><td>1472.16</td><td class="dim">1447.46</td><td class="opt">1649.18</td></tr><tr><td class="c11">Win One for the Lipper</td><td><b>6&ndash;8</b></td><td>1149.36</td><td class="dim">1337.38</td><td class="opt">1325.38</td></tr><tr><td class="c12">Cooking With Friends</td><td><b>5&ndash;9</b></td><td>1451.60</td><td class="dim">1481.96</td><td class="opt">1612.90</td></tr><tr><td class="c11">scert</td><td><b>4&ndash;10</b></td><td>1401.16</td><td class="dim">1623.84</td><td class="opt">1557.20</td></tr><tr><td class="c11">Roughnecks</td><td><b>2&ndash;12</b></td><td>1145.04</td><td class="dim">1631.80</td><td class="opt">1346.84</td></tr></tbody>
+  </table></div>
+
+  <h2 class="disp">Who set their lineup</h2>
+  <p class="cap">Share of the best lineup that roster could have started &middot; points left on the bench</p>
+  <ul class="eff"><li><span class="en">vaught12</span><span class="ebar"><span class="efill c12" style="width:100.0%"></span></span>
+ <span class="ev">100.0%</span><span class="el">&minus;0.0</span></li><li><span class="en">The Skin</span><span class="ebar"><span class="efill c12" style="width:97.6%"></span></span>
+ <span class="ev">97.6%</span><span class="el">&minus;3.4</span></li><li><span class="en">Team bxkeegan</span><span class="ebar"><span class="efill c11" style="width:96.7%"></span></span>
+ <span class="ev">96.7%</span><span class="el">&minus;2.6</span></li><li><span class="en">YoSoyFiesta</span><span class="ebar"><span class="efill c11" style="width:95.9%"></span></span>
+ <span class="ev">95.9%</span><span class="el">&minus;4.7</span></li><li><span class="en">scert</span><span class="ebar"><span class="efill c11" style="width:93.7%"></span></span>
+ <span class="ev">93.7%</span><span class="el">&minus;8.0</span></li><li><span class="en">Cooking With Friends</span><span class="ebar"><span class="efill c12" style="width:92.9%"></span></span>
+ <span class="ev">92.9%</span><span class="el">&minus;7.3</span></li><li><span class="en">Win One for the Lipper</span><span class="ebar"><span class="efill c11" style="width:91.9%"></span></span>
+ <span class="ev">91.9%</span><span class="el">&minus;9.3</span></li><li><span class="en">maxhagler</span><span class="ebar"><span class="efill c12" style="width:90.4%"></span></span>
+ <span class="ev">90.4%</span><span class="el">&minus;14.4</span></li><li><span class="en">Uncle Rico</span><span class="ebar"><span class="efill c11" style="width:88.7%"></span></span>
+ <span class="ev">88.7%</span><span class="el">&minus;13.5</span></li><li><span class="en">Kids College Funds</span><span class="ebar"><span class="efill c11" style="width:85.2%"></span></span>
+ <span class="ev">85.2%</span><span class="el">&minus;23.1</span></li><li><span class="en">Table Smashers</span><span class="ebar"><span class="efill c12" style="width:76.8%"></span></span>
+ <span class="ev">76.8%</span><span class="el">&minus;33.7</span></li><li><span class="en">Roughnecks</span><span class="ebar"><span class="efill c11" style="width:62.4%"></span></span>
+ <span class="ev">62.4%</span><span class="el">&minus;45.0</span></li></ul>
+
+  <h2 class="disp">Best and worst</h2>
+  <div class="cols">
+    <div><p class="cap">Top starts</p><ul class="plist"><li><span class="pv good">38.60</span><span class="pn">Jaxon Smith-Njigba <span class="pp">WR</span></span><span class="pt">Table Smashers</span></li><li><span class="pv good">38.50</span><span class="pn">Chuba Hubbard <span class="pp">RB</span></span><span class="pt">maxhagler</span></li><li><span class="pv good">36.14</span><span class="pn">Josh Allen <span class="pp">QB</span></span><span class="pt">The Skin</span></li><li><span class="pv good">28.50</span><span class="pn">Jameson Williams <span class="pp">WR</span></span><span class="pt">scert</span></li><li><span class="pv good">28.18</span><span class="pn">Bryce Young <span class="pp">QB</span></span><span class="pt">Roughnecks</span></li></ul></div>
+    <div><p class="cap">Started anyway</p><ul class="plist"><li><span class="pv bad">-4.00</span><span class="pn">Bills <span class="pp">DEF</span></span><span class="pt">Roughnecks</span></li><li><span class="pv bad">0.00</span><span class="pn">Chris Godwin Jr. <span class="pp">WR</span></span><span class="pt">Win One for the Lipper</span></li><li><span class="pv bad">0.00</span><span class="pn">DeVonta Smith <span class="pp">WR</span></span><span class="pt">Roughnecks</span></li><li><span class="pv bad">0.40</span><span class="pn">Emmett Johnson <span class="pp">RB</span></span><span class="pt">Table Smashers</span></li></ul></div>
+  </div>
+
+  <h2 class="disp">The class war</h2>
+  <div class="war">
+    <div class="warbox"><div class="wark">This week</div>
+      <div class="warv"><span class="c11">2</span><span class="dash">&ndash;</span><span class="c12">1</span></div>
+      <p class="warn2">&rsquo;11 won the week; &rsquo;12 outscored &rsquo;11 114.02 to 103.73 per team.</p></div>
+    <div class="warbox"><div class="wark">2026 to date</div>
+      <div class="warv"><span class="c12">24</span><span class="dash">&ndash;</span><span class="c11">22</span></div>
+      <p class="warn2">&rsquo;12 lead the season by two games.</p></div>
+    <div class="warbox"><div class="wark">All time</div>
+      <div class="warv"><span class="c11">69</span><span class="dash">&ndash;</span><span class="c12">65</span></div>
+      <p class="warn2">&rsquo;11 ahead by four games.</p></div>
+  </div>
+
+  <h2 class="disp">The trade ledger</h2>
+  <p class="sub-h">Every completed trade this season, and what each side has actually scored since the week it went through. Picks are listed, not priced &mdash; though two of them are going to hurt.</p>
+  <div class="tablewrap stack"><table class="trades">
+    <thead><tr><th scope="col">Manager</th><th scope="col">Received</th><th scope="col">Pts since</th><th scope="col">Picks in</th></tr></thead>
+    <tbody><tr class="twk"><td colspan="4">Week 1</td></tr><tr class="tl"><td class="tm">Armstrong</td><td class="tg">&mdash;</td><td class="tp">0.00</td><td class="tk">2026 R9; 2026 R10</td></tr><tr class="tl"><td class="tm">Dan</td><td class="tg">&mdash;</td><td class="tp">0.00</td><td class="tk">2026 R11; 2026 R8</td></tr><tr class="twk"><td colspan="4">Week 8</td></tr><tr class="tw"><td class="tm">Max</td><td class="tg">Sam LaPorta (TE); George Pickens (WR); Vikings (DEF)</td><td class="tp">185.60</td><td class="tk">2027 R11; 2027 R14</td></tr><tr class="tl"><td class="tm">Joe</td><td class="tg">Keon Coleman (WR); TreVeyon Henderson (RB); Browns (DEF)</td><td class="tp">15.40</td><td class="tk">2027 R4; 2027 R6</td></tr><tr class="twk"><td colspan="4">Week 11</td></tr><tr class="tl"><td class="tm">Sam</td><td class="tg">Garrett Wilson (WR)</td><td class="tp">21.90</td><td class="tk">&mdash;</td></tr><tr class="tw"><td class="tm">Greg</td><td class="tg">Mike Evans (WR)</td><td class="tp">34.50</td><td class="tk">2027 R3</td></tr><tr class="twk"><td colspan="4">Week 11</td></tr><tr class="tw"><td class="tm">Sam</td><td class="tg">Josh Allen (QB)</td><td class="tp">78.52</td><td class="tk">&mdash;</td></tr><tr class="tl"><td class="tm">Greg</td><td class="tg">Brock Purdy (QB)</td><td class="tp">71.00</td><td class="tk">2027 R2</td></tr><tr class="twk"><td colspan="4">Week 12</td></tr><tr class="tl"><td class="tm">Sam</td><td class="tg">&mdash;</td><td class="tp">0.00</td><td class="tk">2027 R14; 2027 R15</td></tr><tr class="tl"><td class="tm">Greg</td><td class="tg">&mdash;</td><td class="tp">0.00</td><td class="tk">&mdash;</td></tr><tr class="twk"><td colspan="4">Week 12</td></tr><tr class="tl"><td class="tm">Scott</td><td class="tg">Rico Dowdle (RB)</td><td class="tp">8.70</td><td class="tk">2027 R5</td></tr><tr class="tw"><td class="tm">Greg</td><td class="tg">Kenneth Walker III (RB)</td><td class="tp">26.50</td><td class="tk">2027 R9</td></tr><tr class="twk"><td colspan="4">Week 12</td></tr><tr class="tl"><td class="tm">Tyler</td><td class="tg">Bhayshul Tuten (RB)</td><td class="tp">13.90</td><td class="tk">2027 R2</td></tr><tr class="tw"><td class="tm">Armstrong</td><td class="tg">Amon-Ra St. Brown (WR)</td><td class="tp">47.40</td><td class="tk">2027 R4</td></tr></tbody>
+  </table></div>
+
+
+
+  <footer>Source: Sleeper API, pulled 15 December 2026. Efficiency is points scored as a share of the highest-scoring legal lineup that roster could have started.</footer>
+</div>
+</body>
+</html>
