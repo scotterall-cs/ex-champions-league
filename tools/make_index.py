@@ -26,8 +26,13 @@ def api(p):
 def cross_class_alltime():
     tally = {"11": 0, "12": 0}
     state_week = api("state/nfl")["leg"] - 1          # last completed week
+    # The ledger counts regular-season games only, as it always has: the two
+    # prior seasons are capped at 14 above. Without the same cap on the current
+    # season, week 15's four playoff games -- all won by '12 -- went in and the
+    # index published 69-69 while every other page said 69-65.
+    reg = api("league/%s" % SEASONS[-1][0])["settings"]["playoff_week_start"] - 1
     for lid, last in SEASONS:
-        upto = last if last else state_week
+        upto = last if last else min(state_week, reg)
         for wk in range(1, upto + 1):
             by = defaultdict(list)
             for m in api("league/%s/matchups/%d" % (lid, wk)):

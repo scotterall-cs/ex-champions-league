@@ -95,7 +95,7 @@ EFF=[("scert","Scott",91.6,429.7,6),
 # that restates a number in words is computed here instead.
 THRU_WEEK = 14
 GAMES_EACH = 42
-DATED = "15 December 2026"
+DATED = "22 December 2026"
 
 def _eff_para():
     """The efficiency verdict. Tyler led for weeks; at week 8 Scott passed him."""

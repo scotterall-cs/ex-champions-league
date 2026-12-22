@@ -58,6 +58,18 @@ wk = pairs(LEAGUE, WEEK)
 if not wk:
     sys.exit("No matchups for week %d yet." % WEEK)
 
+# Playoff games must not enter the regular-season record. The 2024 and 2025
+# entries in SEASONS are already capped at week 14, so leaving 2026 uncapped
+# would have put week-15 playoff and consolation results into the standings,
+# the class-war ledger and the record book -- and compared them against two
+# prior seasons that count regular-season games only. REG comes from the
+# league's own playoff_week_start, never typed.
+REG = api("league/%s" % LEAGUE)["settings"]["playoff_week_start"] - 1
+CUM = min(WEEK, REG)                      # last week that counts cumulatively
+if WEEK > REG:
+    print("!! week %d is a PLAYOFF week. Standings, class-war season/all-time "
+          "totals and the record book are frozen at week %d.\n" % (WEEK, REG))
+
 state = api("state/nfl")
 if state["leg"] <= WEEK:
     print("!! WARNING: NFL leg is %d — week %d may not be final. Check before publishing.\n" % (state["leg"], WEEK))
@@ -84,7 +96,7 @@ allx = {"11": 0, "12": 0}; seasx = {"11": 0, "12": 0}; wkx = {"11": 0, "12": 0}
 tw = []; games = []; seq = defaultdict(list)
 act = defaultdict(float); opts = defaultdict(float); perf = defaultdict(int)
 for sn, lid, last in SEASONS:
-    for w in range(1, (last if last else WEEK) + 1):
+    for w in range(1, (last if last else CUM) + 1):
         for a, b in pairs(lid, w):
             for m in (a, b):
                 o = optimal(m["players"], m["players_points"])
@@ -101,10 +113,17 @@ for sn, lid, last in SEASONS:
                 allx[CLS[hi["roster_id"]]] += 1
                 if sn == "2026":
                     seasx[CLS[hi["roster_id"]]] += 1
-                    if w == WEEK: wkx[CLS[hi["roster_id"]]] += 1
             if sn == "2026":
                 season[hi["roster_id"]][0] += 1; season[lo["roster_id"]][1] += 1
                 season[hi["roster_id"]][3] += lo["points"]; season[lo["roster_id"]][3] += hi["points"]
+
+# This week's cross-class tally is taken from THIS week's games directly, not
+# from the cumulative loop above -- in a playoff week the loop stops short of
+# the current week, and the old "if w == WEEK" test silently produced 0-0.
+for a, b in wk:
+    hi, lo = (a, b) if a["points"] >= b["points"] else (b, a)
+    if CLS[hi["roster_id"]] != CLS[lo["roster_id"]]:
+        wkx[CLS[hi["roster_id"]]] += 1
 
 print()
 print("=" * 72); print("recap.py  STAND   (record, PF, PA, season optimal)"); print("=" * 72)
@@ -152,8 +171,11 @@ pf12 = sum(season[r][2] for r in season if CLS[r] == "12")
 pf11 = sum(season[r][2] for r in season if CLS[r] == "11")
 n12 = sum(1 for r in season if CLS[r] == "12")
 n11 = sum(1 for r in season if CLS[r] == "11")
+# Divide by CUM, not WEEK: `season` only accumulates to the last regular-season
+# week, so dividing a week-14 total by 15 in the first playoff week dropped the
+# class PPG from 108.81 to 101.56 and would have published it as a real decline.
 print(' ("2026","Sleeper",None,None,None,(%d,%d),(%.2f,%.2f),"m"),'
-      % (seasx["12"], seasx["11"], pf12 / (WEEK * n12), pf11 / (WEEK * n11)))
+      % (seasx["12"], seasx["11"], pf12 / (CUM * n12), pf11 / (CUM * n11)))
 
 rec = defaultdict(lambda: [0, 0, 0.0, 0.0])
 for m, s, w, hr, hp, lr, lp in games:
@@ -240,7 +262,7 @@ print("]")
 
 print()
 print("=" * 72); print("recordbook.py / build.py  header constants"); print("=" * 72)
-print("THRU_WEEK = %d          # 'through week N' notes derive from this" % WEEK)
+print("THRU_WEEK = %d          # 'through week N' notes derive from this" % CUM)
 print("GAMES_EACH = %d         # all-time games played per team" % (rec[1][0] + rec[1][1]))
 
 print()

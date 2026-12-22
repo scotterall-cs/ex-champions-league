@@ -114,24 +114,40 @@ def main():
                 if s != "0":
                     started[TEAM[m["roster_id"]]][norm_name(pname(s))] = round(m["players_points"].get(s, 0), 2)
 
+    # Playoff games do not enter the regular-season record. The 2024 and 2025
+    # entries in SEASONS stop at week 14, so leaving 2026 uncapped would compare
+    # a 2026 total that includes playoff results against two prior seasons that
+    # do not. REG comes from the league's own playoff_week_start.
+    REG = api("league/%s" % LEAGUE)["settings"]["playoff_week_start"] - 1
+    CUM = min(week, REG)
+    if week > REG:
+        print("  INFO  week %d is a playoff week; standings, the class-war season and "
+              "all-time ledgers are checked against week %d" % (week, REG))
+
     season = defaultdict(lambda: [0, 0, 0.0, 0.0, 0.0])
     allx = {"11": 0, "12": 0}; seasx = {"11": 0, "12": 0}; wkx = {"11": 0, "12": 0}
     for sname, lid, last in SEASONS:
-        for w in range(1, (last if last else week) + 1):
+        for w in range(1, (last if last else CUM) + 1):
             for a, b in pairs(lid, w):
                 hi, lo = (a, b) if a["points"] >= b["points"] else (b, a)
                 if CLS[hi["roster_id"]] != CLS[lo["roster_id"]]:
                     allx[CLS[hi["roster_id"]]] += 1
                     if sname == "2026":
                         seasx[CLS[hi["roster_id"]]] += 1
-                        if w == week:
-                            wkx[CLS[hi["roster_id"]]] += 1
                 if sname == "2026":
                     for m in (a, b):
                         season[m["roster_id"]][2] += m["points"]
                         season[m["roster_id"]][4] += optimal(m["players"], m["players_points"])
                     season[hi["roster_id"]][0] += 1; season[lo["roster_id"]][1] += 1
                     season[hi["roster_id"]][3] += lo["points"]; season[lo["roster_id"]][3] += hi["points"]
+
+    # This week's cross-class split is taken from this week's games directly --
+    # in a playoff week the loop above stops short of `week` and the old
+    # "if w == week" test silently produced 0-0 and then passed.
+    for a, b in wk:
+        hi, lo = (a, b) if a["points"] >= b["points"] else (b, a)
+        if CLS[hi["roster_id"]] != CLS[lo["roster_id"]]:
+            wkx[CLS[hi["roster_id"]]] += 1
 
     # 1/2 scoreboard + matchups  (parsed from the scoreboard markup, NOT a page-wide
     # substring search — a correct mention elsewhere must not mask a wrong score here)
@@ -221,7 +237,11 @@ def main():
                  sorted(season.items(), key=lambda kv: (-kv[1][0], -kv[1][2]))]
         rid2t = dict(TEAM)
         # every tie Sleeper lists must appear on the page, in the page's own markup
-        ties = re.findall(r'<div class="bks"><span class="bksd">(\d+)</span>'
+        # "bks" may carry a modifier -- an eliminated team's slot is "bks beat"
+        # -- so match the class loosely. Pinning it to exactly "bks" quietly
+        # dropped both round-one losers and the check went looking for six
+        # seeds while only finding four.
+        ties = re.findall(r'<div class="bks(?: [^"]*)?"><span class="bksd">(\d+)</span>'
                           r'<span class="bkt c[^"]*">([^<]+)</span>', raw)
         onpage = {html.unescape(t).strip(): int(sd) for sd, t in ties}
         for m in wb:
@@ -241,6 +261,53 @@ def main():
             check(nm in field, "%s is in the bracket (not an invented seed)" % nm)
         print("  INFO  bracket verified against Sleeper: %s" %
               ", ".join("%d %s" % (onpage[t], t) for t in sorted(onpage, key=onpage.get)))
+
+    # 10 semi-final preview. The page prints projected points; recompute them
+    # from the same endpoints and require an exact match, so a stale or
+    # hand-edited projection cannot ship.
+    if 'class="pvwrap"' in raw:
+        print("\n10. PREVIEW PROJECTIONS")
+        lg = api("league/%s" % LEAGUE)
+        slots = [x for x in lg["roster_positions"] if x != "BN"]
+        field = {1.0: "pts_ppr", 0.5: "pts_half_ppr"}.get(
+            lg["scoring_settings"].get("rec"), "pts_std")
+        pj = {p: float((v or {}).get(field) or 0.0) for p, v in
+              api("projections/nfl/regular/2026/%d" % (week + 1)).items()}
+        ros = {r["roster_id"]: (r.get("players") or []) for r in
+               api("league/%s/rosters" % LEAGUE)}
+        cant = {"Out", "IR", "PUP", "Suspended", "Doubtful", "NA", "DNR", "Sus"}
+        def pstat(p): return (PLAYERS.get(p) or {}).get("injury_status") or ""
+        def ppos(p): return (PLAYERS.get(p) or {}).get("position")
+        def bestproj(rid):
+            pool = {}
+            for p in ros[rid]:
+                if pstat(p) in cant: continue
+                pool.setdefault(ppos(p), []).append((pj.get(p, 0.0), p))
+            for k in pool: pool[k].sort(reverse=True)
+            used, tot = set(), 0.0
+            for slot in [x for x in slots if x != "FLEX"]:
+                c = [x for x in pool.get(slot, []) if x[1] not in used]
+                if c: used.add(c[0][1]); tot += c[0][0]
+            for _ in [x for x in slots if x == "FLEX"]:
+                fl = sorted([x for k in ("RB", "WR", "TE") for x in pool.get(k, [])
+                             if x[1] not in used], reverse=True)
+                if fl: used.add(fl[0][1]); tot += fl[0][0]
+            return round(tot, 2)
+        rid_of = {v: k for k, v in TEAM.items()}
+        shown = re.findall(r'<span class="bkt c[^"]*">([^<]+)</span>\s*'
+                           r'<span class="pvp">([\d.]+)</span>', raw)
+        check(len(shown) > 0, "found %d projected teams (0 would mean this check is dead)"
+              % len(shown))
+        for nm, val in shown:
+            nm = html.unescape(nm).strip()
+            want = bestproj(rid_of[nm])
+            check("%.2f" % want == "%.2f" % float(val),
+                  "%s projected %s (recomputed %.2f)" % (nm, val, want))
+        # nobody who cannot play may appear in a projected lineup
+        bad = [html.unescape(n).strip() for n in
+               re.findall(r'<span class="ichip ic-out">([^<]+?)\s*<em>', raw)]
+        print("  INFO  %d player(s) shown as unavailable: %s"
+              % (len(bad), ", ".join(bad) if bad else "none"))
 
     # 7 class war
     print("\n7. CLASS WAR")

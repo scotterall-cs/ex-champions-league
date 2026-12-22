@@ -21,9 +21,9 @@ def publish(name, body):
     return p
 E,T = "11","12"
 
-WEEK = 14
+WEEK = 15
 SEASON = "2026"
-DATED = "15 December 2026"
+DATED = "22 December 2026"
 
 # The standfirst under the headline. It was hardcoded in the template until week
 # 10, so weeks 7, 8, 9 and 10 all shipped with week 6's sentence under their own
@@ -36,12 +36,10 @@ assert SUB, "tools/weeks.json has no summary for week %d - add it before buildin
 
 # winner, w_pts, loser, l_pts, cross-class?
 GAMES = [
- ("The Skin",139.84,"scert",118.98,True),
- ("maxhagler",136.54,"Table Smashers",111.54,False),
- ("Kids College Funds",133.26,"Roughnecks",74.78,False),
- ("YoSoyFiesta",111.34,"Team bxkeegan",76.88,False),
- ("Uncle Rico",105.48,"vaught12",87.36,True),
- ("Win One for the Lipper",105.42,"Cooking With Friends",94.84,True),
+ ("The Skin",132.54,"YoSoyFiesta",94.34,True),
+ ("Table Smashers",118.66,"Win One for the Lipper",83.96,True),
+ ("vaught12",113.68,"Kids College Funds",98.10,True),
+ ("Cooking With Friends",108.98,"Team bxkeegan",84.98,True),
 ]
 CLASSOF={"Table Smashers":T,"maxhagler":T,"The Skin":T,"vaught12":T,"Cooking With Friends":T,
  "Kids College Funds":E,"scert":E,"Roughnecks":E,"YoSoyFiesta":E,"Uncle Rico":E,
@@ -58,60 +56,61 @@ STAND=[("maxhagler",11,3,1767.54,1435.22,2054.62),
  ("Cooking With Friends",5,9,1451.60,1481.96,1612.90),
  ("scert",4,10,1401.16,1623.84,1557.20),
  ("Roughnecks",2,12,1145.04,1631.80,1346.84)]
-EFF=[("vaught12",100.0,0.00),
- ("The Skin",97.6,3.40),
- ("Team bxkeegan",96.7,2.60),
- ("YoSoyFiesta",95.9,4.70),
- ("scert",93.7,7.98),
- ("Cooking With Friends",92.9,7.30),
- ("Win One for the Lipper",91.9,9.30),
- ("maxhagler",90.4,14.44),
- ("Uncle Rico",88.7,13.50),
- ("Kids College Funds",85.2,23.12),
- ("Table Smashers",76.8,33.72),
- ("Roughnecks",62.4,45.00)]
-TOP=[(38.60,"Jaxon Smith-Njigba","WR","Table Smashers"),
- (38.50,"Chuba Hubbard","RB","maxhagler"),
- (36.14,"Josh Allen","QB","The Skin"),
- (28.50,"Jameson Williams","WR","scert"),
- (28.18,"Bryce Young","QB","Roughnecks")]
-DUDS=[(-4.00,"Bills","DEF","Roughnecks"),
- (0.00,"Chris Godwin Jr.","WR","Win One for the Lipper"),
- (0.00,"DeVonta Smith","WR","Roughnecks"),
- (0.40,"Emmett Johnson","RB","Table Smashers")]
+EFF=[("The Skin",100.0,0.00),
+ ("Cooking With Friends",89.4,12.90),
+ ("Table Smashers",86.5,18.50),
+ ("Team bxkeegan",84.9,15.10),
+ ("YoSoyFiesta",84.2,17.70),
+ ("vaught12",81.3,26.20),
+ ("Kids College Funds",80.6,23.54),
+ ("Win One for the Lipper",67.2,41.00)]
+TOP=[(33.54,"Josh Allen","QB","The Skin"),
+ (31.60,"Tetairoa McMillan","WR","vaught12"),
+ (28.96,"Fernando Mendoza","QB","Table Smashers"),
+ (28.04,"Dak Prescott","QB","YoSoyFiesta"),
+ (26.30,"DJ Moore","WR","Win One for the Lipper")]
+DUDS=[(0.00,"Chris Godwin Jr.","WR","Win One for the Lipper"),
+ (0.00,"Drake London","WR","Cooking With Friends"),
+ (0.00,"Tucker Kraft","TE","Team bxkeegan"),
+ (1.70,"Rashee Rice","WR","Team bxkeegan")]
 TRADES=[(1,"Armstrong","",0.00,"2026 R9; 2026 R10","Dan","",0.00,"2026 R11; 2026 R8"),
- (8,"Max","Sam LaPorta (TE); George Pickens (WR); Vikings (DEF)",185.60,"2027 R11; 2027 R14","Joe","Keon Coleman (WR); TreVeyon Henderson (RB); Browns (DEF)",15.40,"2027 R4; 2027 R6"),
- (11,"Sam","Garrett Wilson (WR)",21.90,"","Greg","Mike Evans (WR)",34.50,"2027 R3"),
- (11,"Sam","Josh Allen (QB)",78.52,"","Greg","Brock Purdy (QB)",71.00,"2027 R2"),
+ (8,"Max","Sam LaPorta (TE); George Pickens (WR); Vikings (DEF)",201.90,"2027 R11; 2027 R14","Joe","Keon Coleman (WR); TreVeyon Henderson (RB); Browns (DEF)",18.40,"2027 R4; 2027 R6"),
+ (11,"Sam","Garrett Wilson (WR)",37.60,"","Greg","Mike Evans (WR)",47.60,"2027 R3"),
+ (11,"Sam","Josh Allen (QB)",112.06,"","Greg","Brock Purdy (QB)",94.58,"2027 R2"),
  (12,"Sam","",0.00,"2027 R14; 2027 R15","Greg","",0.00,""),
- (12,"Scott","Rico Dowdle (RB)",8.70,"2027 R5","Greg","Kenneth Walker III (RB)",26.50,"2027 R9"),
- (12,"Tyler","Bhayshul Tuten (RB)",13.90,"2027 R2","Armstrong","Amon-Ra St. Brown (WR)",47.40,"2027 R4")]
+ (12,"Scott","Rico Dowdle (RB)",14.00,"2027 R5","Greg","Kenneth Walker III (RB)",50.80,"2027 R9"),
+ (12,"Tyler","Bhayshul Tuten (RB)",27.30,"2027 R2","Armstrong","Amon-Ra St. Brown (WR)",52.30,"2027 R4")]
 STORIES = [
- ("&#128682;","Win and in, lose and out","YoSoyFiesta",
-  "Dan against Brian was the only game on the slate where the winner made the playoffs and the loser "
-  "did not. Both were 7&ndash;6. <b>Dan won it 111.34 to 76.88</b> and is the fourth seed; Brian finished "
-  "7&ndash;7 and is watching. "
-  "What makes it worse for everybody else is where Dan came from: <b>he was 4&ndash;6 after week ten</b> "
-  "and has won four straight since. He ends the regular season with <b>1572.88 points, more than anyone "
-  "in the league except Max</b>, and the only three championships still left in the bracket."),
- ("&#127942;","Max takes the top seed, and a record with it","maxhagler",
-  "Max beat Tyler <b>136.54 to 111.54</b> to finish 11&ndash;3 and first. His <b>1767.54 points are the "
-  "most any team has scored in a regular season since this league moved to Sleeper</b>, 70.50 clear of "
-  "Greg&rsquo;s 1697.04 in 2025 and 194.66 clear of anyone this year. Over the last three weeks he has "
-  "averaged 145.27. "
-  "The one thing anyone can still hold against him: he has abandoned <b>287.08 points on his own bench</b> "
-  "this season, the most in the league. He is winning this comfortably and playing it badly."),
- ("&#128564;","Taylor qualifies without doing anything","vaught12",
-  "Taylor lost <b>87.36 to 105.48</b> to Greg and went through anyway, because Brian lost as well and "
-  "Tyler could not catch him. He is the sixth seed on 7&ndash;7 with <b>1423.94 points, the fewest of the "
-  "six who made it</b>, and his last three weeks average <b>92.09</b>, also the lowest of the six. "
-  "He has lost three of his last five. He now plays Armstrong, who has won four in a row."),
- ("&#127891;","&rsquo;12 win the scoring and lose the week","The class war",
-  "Three cross-class games and <b>&rsquo;12 took one of them</b> &mdash; Sam over Scott &mdash; while Greg "
-  "beat Taylor and Tom beat Detrick. The annoying part for &rsquo;12 is that they <b>outscored &rsquo;11 "
-  "114.02 to 103.73 per team</b> and still lost the day 2&ndash;1. "
-  "&rsquo;12 keep the 2026 series <b>24&ndash;22</b>; &rsquo;11 extend the all-time lead to <b>69&ndash;65</b>, "
-  "four games. And the bracket splits them <b>three apiece</b>, so the rivalry decides the title too."),
+ ("&#128081;","Sam runs a perfect lineup and the fifth seed goes through","The Skin",
+  "<b>132.54 to 94.34.</b> The highest score of the week, in the first playoff game of his life in this "
+  "league, and <b>not a single point left on the bench</b> &mdash; his best reserve managed 4.00. "
+  "<b>Josh Allen threw up 33.54</b>, the best individual score anyone got all week, and Garrett Wilson "
+  "added 15.70 from the flex. Both of them arrived in the trade. "
+  "It is his third-highest score of the season and <b>25.28 above his regular-season average</b>. "
+  "Dan, meanwhile, posted 94.34 &mdash; his second-worst of the year &mdash; and his four-game run ends "
+  "in the one week it was worth anything."),
+ ("&#128128;","The three seed is out, and he barely turned up","vaught12",
+  "Taylor beat Armstrong <b>113.68 to 98.10</b> and the sixth seed is in the semi-finals. "
+  "Armstrong&rsquo;s 98.10 was his <b>second-worst score of the season</b>, 12.74 below his average, and "
+  "he set only <b>80.6% of his lineup</b> doing it, second-worst of the eight who played, with 23.54 "
+  "left on the bench. Taylor was barely better at 81.3%, but he did not need to be. "
+  "Both beaten sides posted their twelfth-best score of fifteen. Neither went out to a great performance; "
+  "they went out to their own."),
+ ("&#127891;","&rsquo;12 win every single game","The class war",
+  "All four games were cross-class and <b>&rsquo;12 won all four</b>: Sam over Dan, Taylor over Armstrong, "
+  "Tyler over Tom, Detrick over Brian. &rsquo;12 outscored &rsquo;11 <b>118.47 to 90.34 per team</b>, a "
+  "gap of twenty-eight points a side. "
+  "<b>Three of the four semi-finalists are &rsquo;12</b> &mdash; Max, Sam and Taylor &mdash; and Greg is "
+  "the last of &rsquo;11 standing. The regular-season ledger stays where it finished, &rsquo;11 ahead "
+  "<b>69&ndash;65</b> all time, because playoff games have never counted in it. "
+  "If &rsquo;11 want the trophy they need Greg, and Greg has to get past Sam to get it."),
+ ("&#128201;","Three byes went badly","Uncle Rico",
+  "The two top seeds and the two bottom ones sat out, and only one of them looked ready for next week. "
+  "<b>Greg scored 100.58</b>, his eleventh-best week of fifteen, which is a strange way to spend a rest. "
+  "Max managed 121.20, five below his season average. "
+  "Scott put up 120.24 and Joe 114.10 &mdash; see below, because that one deserves its own paragraph. "
+  "Nothing here counts for anything, which is the only reason Greg is still the second seed and not "
+  "answering questions."),
 ]
 # ---------------------------------------------------------------------------
 # THE ROUGHNECKS CORNER — recurring feature, do not drop.
@@ -128,96 +127,103 @@ STORIES = [
 # Set CALLOUT = None only if the feature is explicitly retired.
 # ---------------------------------------------------------------------------
 CALLOUT = ("&#129746;","The Roughnecks corner","By request",
- "<p>Armstrong beat Joe <b>133.26 to 74.78</b>, and that is 2&ndash;12 and the end of the regular season. "
- "Three things are true about his Sunday and the corner is pleased to report that one of them is "
- "genuinely good: he started <b>Bryce Young for 28.18</b>, the fifth-best individual score anyone got all "
- "week. He also started the <b>Bills defence for minus four</b>, the worst start in the league. "
- "And he set 62.4% of his lineup, the lowest mark of the twelve, leaving 45.00 on the bench. "
- "His best available was 119.78, which would have beaten eight of the other eleven teams on the day and "
- "still lost to Armstrong, which is the season in one line.</p>"
- "<p>He finishes having had <b>1631.80</b> points thrown at him, more than anyone else in the league, and "
- "with 1145.04 scored. <b>Last season he scored 1642.52 and finished second.</b> Same manager, 497.48 "
- "fewer points, and a schedule that never once gave him a soft week.</p>"
- "<p>Which makes the last bit almost funny. The six who missed out play a consolation bracket from week "
- "15, and <b>Joe has a bye</b>. The fixtures have spent fourteen weeks doing this to him and have "
- "finished by giving him a week off. Take it, Joe.</p>")
-SELLOUT = ("&#128184;","The sellout watch","Verdict pending",
- '<p>Three weeks ago Sam mortgaged 2027 to win now. On Sunday he made the playoffs. '
- 'Both of those sentences are true and the second one is a great deal more fun than anything this '
- 'section has had to report so far.</p>'
+ "<p>Sit down for this one. Joe scored <b>114.10</b> on Sunday. "
+ "That is <b>the highest score he has posted all season</b> &mdash; higher than any of his fourteen "
+ "regular-season weeks, <b>32.31 above his average</b>, and it would have <b>outscored seven of the "
+ "eleven other teams</b> in the league, including Greg, the second seed, and Armstrong, who was "
+ "knocked out of the playoffs on the same afternoon.</p>"
+ "<p>He was on a bye. He was not playing anybody. There was no opponent, no result, and nothing at "
+ "stake. The corner has spent fourteen weeks explaining that the fixtures were doing this to him, and "
+ "the fixtures have now responded by letting him play his best football in a week that does not "
+ "exist.</p>"
+ "<p>It does not go in the record book either, because the book counts regular-season games only and "
+ "has already closed on 2026. Officially, his best week of the year remains the <b>112.80</b> he "
+ "scored in week five. Unofficially, we all saw it.</p>"
+ "<p>He plays Tyler next, in the consolation bracket, who has just scored 118.66. "
+ "Do it again, Joe. Do it when somebody is looking.</p>")
+SELLOUT = ("&#128184;","The sellout watch","Now in profit",
+ '<p>For eight weeks this section has been a running account of a man who sold his future and got '
+ 'nothing back. That is over.</p>'
  '<div class="sledger">'
- '<span class="sl">Players Sam sent Greg have scored</span><span class="sv">105.50</span>'
- '<span class="sl">Players Sam got back have scored</span><span class="sv">100.42</span>'
- '<span class="sl net">The deal, so far</span><span class="sv net">&minus;5.08</span>'
+ '<span class="sl">Players Sam sent Greg have scored</span><span class="sv">142.18</span>'
+ '<span class="sl">Players Sam got back have scored</span><span class="sv">149.66</span>'
+ '<span class="sl net">The deal, so far</span><span class="sv net">&plus;7.48</span>'
  '</div>'
- '<p>It was <b>26.54 underwater last week</b>. Then <b>Josh Allen posted 36.14</b> &mdash; the third-best '
- 'individual score in the league &mdash; in the one game Sam had to win, and the deal closed by <b>21.46 '
- 'in seven days</b>. Sam scored <b>139.84, the highest score anyone managed in week 14</b>, beat Scott, '
- 'and went from seventh to fifth. The trade did exactly what it was bought to do, in the only week it '
- 'absolutely had to.</p>'
- '<p>Now the part that still stings. Sam finished <b>7&ndash;7</b>. And he has the <b>best lineup '
- 'efficiency in the league this season &mdash; 95.17% of his optimal &mdash; and has left only 76.20 '
- 'points on his bench all year, the fewest of the twelve by over twenty</b>. Nobody has managed a roster '
- 'better and he finished level. That is not bad luck and it is not bad management. It is a roster that '
- 'needed the trade, which is precisely why he made it.</p>'
- '<p>And here is the bill. Greg, who took the other side, finished <b>11&ndash;3 as the second seed</b> '
- 'and is holding <b>Sam&rsquo;s 2027 second and third-round picks</b>. What Sam got back, pick-wise, was '
- 'a fourteenth and a fifteenth. <b>Three games now stand between &ldquo;he sold out and it worked&rdquo; '
- 'and &ldquo;he bought Greg a draft.&rdquo;</b> Round one is Dan, who has won four straight. Go on then.</p>')
+ '<p>It was <b>5.08 underwater seven days ago</b> and 26.54 underwater a fortnight ago. '
+ '<b>Josh Allen scored 33.54 on Sunday and Garrett Wilson 15.70</b> &mdash; 49.24 between them, in a '
+ 'playoff game Sam won by 38.20 &mdash; while Brock Purdy and Mike Evans managed 36.68 between them for '
+ 'Greg, who was on a bye and did not need them. <b>The ledger has swung 12.56 in a week and the trade '
+ 'is in profit for the first time since it was made.</b></p>'
+ '<p>And now the fixture. <b>Sam plays Greg in the semi-final.</b> Josh Allen against Brock Purdy, '
+ 'Garrett Wilson against the space where Mike Evans used to be &mdash; Evans is <b>out with an '
+ 'achilles</b>, and Davante Adams is on <b>injured reserve</b>, so Greg goes into the biggest game of '
+ 'his season without either of his top two receivers. The projection has Sam winning it.</p>'
+ '<p>Keep the rest of it in view, though. Greg still holds <b>Sam&rsquo;s 2027 second and third-round '
+ 'picks</b> and finished eleven points clear of him in the regular season. If Sam loses on Sunday, the '
+ 'deal was a 7.48-point profit on a season that ended in the semi-final, paid for with two premium '
+ 'picks. <b>He has not won anything yet.</b> He has just stopped losing the argument.</p>')
 PLAYOFFS = None
 BRACKET = ("The bracket",
- '<p class="sub-h">Six of the twelve go through, seeded on record with points for breaking every tie. '
- 'Week 14 settled all of it. <b>The top two seeds sit out round one</b>; the other four play in week 15 '
- 'and the winners come back to meet Max and Greg. Three rounds, one game each, no second legs. '
- 'Everything below is read straight from Sleeper&rsquo;s bracket &mdash; the seeds, the ties and which '
- 'half of the draw each bye lands in &mdash; and not one line of it is typed here.</p>',
+ '<p class="sub-h">Round one is done and <b>both lower seeds went through</b>. Max and Greg, who sat it '
+ 'out, now meet the two teams that knocked the three and four seeds out. '
+ 'Everything below is read from Sleeper&rsquo;s bracket and the round&rsquo;s actual scores &mdash; '
+ 'Sleeper had not advanced the bracket itself a full day after the games finished, so the winners are '
+ 'taken from the scoreboard and checked against the bracket wherever it has caught up.</p>',
  [
-  ("&#9312;","Round one &middot; week 15","YoSoyFiesta v The Skin",
-   "<p>The four seed against the five, and <b>they have already met</b>: week nine, <b>Sam won it "
-   "119.08 to 106.00</b>. Since then the two have travelled in opposite directions and arrived at the "
-   "same place.</p>"
-   "<p>Dan was <b>4&ndash;6 after week ten</b> and has won four straight to finish 8&ndash;6, with "
-   "1572.88 points &mdash; second only to Max &mdash; and three championships behind him (2015, 2019, "
-   "2024), the only three-time winner left in the draw. The other man with three, Tyler, did not qualify.</p>"
-   "<p>Sam arrives the other way round: <b>7&ndash;7, five losses in his last eight</b>, and then 139.84 "
-   "on the final Sunday, the highest score of the week. He has the best lineup efficiency in the league "
-   "and the fewest bench points, and he traded his 2027 away to be standing here. Dan averages 112.83 "
-   "over the last three weeks; Sam averages 105.32. Somebody&rsquo;s season ends on Sunday.</p>"),
-  ("&#9313;","Round one &middot; week 15","Kids College Funds v vaught12",
-   "<p>The three seed against the six, and another rematch: week four, <b>Armstrong won it 96.68 to "
-   "91.18</b>, by five and a half points.</p>"
-   "<p>They could not be in more different form. <b>Armstrong has won four in a row</b> to finish "
-   "10&ndash;4 with 1551.80 points, third-most in the league, and he spent the last fortnight beating "
-   "Max by 0.66 and then putting 133.26 on Joe. <b>Taylor has lost three of five</b>, averages 92.09 "
-   "over his last three, and qualified on Sunday by losing.</p>"
-   "<p>One number for Armstrong to think about, though: he has left <b>262.08 points on his bench</b> "
-   "this season, second-most in the league, and his season efficiency of 85.6% is eleventh of twelve. "
-   "He has been good enough to carry that. One week of it in a knockout and he is finished.</p>"),
-  ("&#9314;","The bye &middot; top seed","maxhagler",
-   "<p>11&ndash;3, <b>1767.54 points, and a week off</b>. He scored more in this regular season than any "
-   "team has managed in the three years this league has been on Sleeper, and he beat the next-best team "
-   "this year by 194.66. His last three weeks: 145.27 a game.</p>"
-   "<p>And he has <b>never won this</b>. Six top-six finishes, a runner-up in 2022, no title. "
-   "He is also the most wasteful manager in the league &mdash; <b>287.08 points left on his bench</b>, "
-   "the worst figure of the twelve &mdash; which is the only crack anybody has to work with. "
-   "He waits for Armstrong or Taylor.</p>"),
-  ("&#9315;","The bye &middot; second seed","Uncle Rico",
-   "<p>Also 11&ndash;3. Second on the tiebreak, <b>250.10 points behind Max</b>, which is the single "
-   "widest tiebreak gap in the field and the reason he is not top seed.</p>"
-   "<p>He is the <b>defending champion</b>, he started the season <b>8&ndash;0</b>, he then lost three "
-   "straight, and he has won three straight since. He has conceded <b>1312.08</b>, the fewest in the "
-   "league, and he has 93.95% season efficiency, second-best. "
-   "He also has Sam&rsquo;s 2027 second and third-round picks in his back pocket, which he will enjoy "
-   "whatever happens next. He waits for Dan or Sam.</p>"),
+  ("&#9312;","Semi-final &middot; week 16","maxhagler v vaught12",
+   "<p>The top seed against the sixth, and the widest gap left in the draw. Max finished the regular "
+   "season <b>11&ndash;3 with 1767.54 points</b>, the most any team has scored in a regular season since "
+   "this league moved to Sleeper. Taylor finished 7&ndash;7 with 1423.94, the fewest of the six who "
+   "qualified.</p>"
+   "<p>They have met once, in week eleven, and <b>Max won it 136.12 to 102.66</b> &mdash; a beating of "
+   "33.46. Taylor has gone past 136.12 <b>once all season</b> &mdash; the 139.36 he put on Sam in week "
+   "ten, which is also the only time all year he has beaten 130.</p>"),
+  ("&#9313;","Semi-final &middot; week 16","Uncle Rico v The Skin",
+   "<p>The defending champion against the man who sold 2027 to be here &mdash; and, as it happens, the "
+   "man he did the deal with. Greg has <b>Brock Purdy and Mike Evans</b>, both of whom came from Sam. "
+   "Sam has <b>Josh Allen and Garrett Wilson</b>, both of whom came from Greg. The trade settles itself "
+   "on the field.</p>"
+   "<p>They have met twice this season and <b>Greg won both</b>: 125.86&ndash;120.80 in week one and "
+   "110.82&ndash;92.74 in week twelve, the second of those the week the trade came due. "
+   "Sam has <b>never reached a final</b> in twelve recorded seasons &mdash; his best finishes are the "
+   "fourths of 2017 and 2022. Greg won the whole thing last year.</p>"),
  ],
- '<p class="pf-note"><b>And the ones who missed.</b> Brian finished 7&ndash;7, the same record as Sam and '
- 'Taylor, and goes out on points for: <b>1287.00, tenth of twelve</b>, 214.68 behind Sam. He had it in his '
- 'own hands on Sunday and lost 76.88 to 111.34. Tyler misses at 6&ndash;8 having scored <b>1472.16</b>, '
- '48.22 more than the man who took the last seed. '
- 'The six who missed out play a consolation bracket of their own from week 15, in which Joe and Scott have '
- 'the byes &mdash; the first thing the schedule has given Joe all year.</p>')
-NEXTWEEK = []        # no preview: the next round is the bracket above
-CLASS_WK=(1,2); CLASS_PPG=(114.02,103.73); CLASS_SEASON=(24,22); CLASS_ALLTIME=(65,69)
+ '<p class="pf-note"><b>Round one, in full.</b> Sam beat Dan <b>132.54&ndash;94.34</b> and Taylor beat '
+ 'Armstrong <b>113.68&ndash;98.10</b>. The third and fourth seeds are gone, both having posted their '
+ 'twelfth-best score of fifteen on the day it counted. '
+ 'In the consolation bracket Tyler beat Tom and Detrick beat Brian; Joe and Scott had byes and now play '
+ 'Tyler and Detrick respectively. '
+ 'The final is week 17.</p>')
+PREVIEW = ("Next Sunday",
+ '<p class="sub-h">The semi-finals, previewed. <b>Projected points are Sleeper&rsquo;s own, for the best '
+ 'legal lineup each roster could field</b>, with anyone ruled Out, Doubtful or on injured reserve taken '
+ 'out of the eleven &mdash; nobody starts a player who is not playing. '
+ 'Treat the numbers with the respect they have earned: over the last five weeks this projection has come '
+ 'in at <b>99.1% of what the league actually scored</b>, so it is close to unbiased, but the typical miss '
+ 'is <b>17.22 points per team per week</b> and the higher-projected side has won only <b>20 of 28 '
+ 'games</b>. Both of these ties are inside that margin.</p>',
+ {
+  ("maxhagler", "vaught12"):
+   "<p>Max is favoured and has the better roster, but he is missing <b>Bucky Irving</b>, who is out with "
+   "an ankle, and the man replacing him in the flex is <b>Josh Jacobs, himself questionable</b>. "
+   "Taylor is carrying two questionable starters of his own in <b>Jayden Daniels</b> and <b>Tyler "
+   "Warren</b> &mdash; a quarterback with an arm problem and a tight end in concussion protocol. "
+   "If both of Taylor&rsquo;s sit, the gap stops being arguable.</p>",
+  ("Uncle Rico", "The Skin"):
+   "<p>This is the one. <b>Greg is without both of his top receivers</b> &mdash; Mike Evans out with an "
+   "achilles, Davante Adams on injured reserve &mdash; and the two men stepping in project for 17.83 "
+   "between them. That is why the second seed is <b>projected behind the fifth</b>. "
+   "Sam is not clean either: <b>Bijan Robinson and Chase Brown are both questionable</b>, which is both "
+   "of his starting running backs, and Puka Nacua is on injured reserve. "
+   "The projection gives it to Sam by a margin smaller than the average error, which is a statistician&rsquo;s "
+   "way of saying nobody knows.</p>",
+ },
+ '<p class="pf-note">Rosters and injury designations as of the Tuesday pull; waivers run before Sunday '
+ 'and some of this will have changed by kick-off. Projections use half-PPR scoring to match the league, '
+ 'but they do not model the first-down and yardage bonuses this league adds, which is part of why the '
+ 'typical miss is as large as it is.</p>')
+NEXTWEEK = []        # no preview: the semi-finals are covered at the top
+CLASS_WK=(4,0); CLASS_PPG=(118.47,90.34); CLASS_SEASON=(24,22); CLASS_ALLTIME=(65,69)
 
 
 # Class-war captions are DERIVED, never typed. A hardcoded "gap is down to four"
@@ -319,6 +325,7 @@ if BRACKET:
             f"https://api.sleeper.app/v1/league/{lid}/winners_bracket"))}
     _bm = _bget(_LEAGUE)
     _nm = lambda rid: ROSTER[rid] if rid else None
+    _RID = {v: k for k, v in ROSTER.items()}
 
     _field = {_nm(m.get(k)) for m in _bm.values() for k in ("t1", "t2") if m.get(k)}
     _top6 = {r[0] for r in STAND[:6]}
@@ -344,29 +351,72 @@ if BRACKET:
     print(f"  bracket: field verified as the top six; byes to seeds 1 and 2; "
           f"semi-final feed confirmed against {len(_PRIOR)} completed seasons")
 
-    def _slot(team, tbd=None):
+    # Round-one winners. Sleeper does not advance the bracket promptly -- a
+    # full day after round one finished, every tie still had w = null -- so the
+    # winner is taken from the round's actual scores. It is only derived when
+    # the two teams genuinely met this week (same matchup_id), which stops the
+    # last regular-season week, where no bracket tie has been played, from
+    # inventing results. Where Sleeper HAS filled w in, the two must agree.
+    _wkm = json.load(urllib.request.urlopen(
+        f"https://api.sleeper.app/v1/league/{_LEAGUE}/matchups/{WEEK}"))
+    _wkpts = {m["roster_id"]: round(float(m.get("points") or 0), 2) for m in _wkm}
+    _wkmid = {m["roster_id"]: m.get("matchup_id") for m in _wkm}
+    _R1W = {}
+    for _mid, _m in _r1.items():
+        _a, _b = _m["t1"], _m["t2"]
+        if _wkmid.get(_a) is not None and _wkmid.get(_a) == _wkmid.get(_b):
+            _R1W[_mid] = _a if _wkpts[_a] > _wkpts[_b] else _b
+            if _m.get("w"):
+                assert _m["w"] == _R1W[_mid], (
+                    "bracket says m%d was won by %s, the scores say %s"
+                    % (_mid, ROSTER[_m["w"]], ROSTER[_R1W[_mid]]))
+    if _R1W:
+        print("  bracket: round one decided from scores -- "
+              + ", ".join(f"{ROSTER[v]} through" for v in _R1W.values()))
+
+    def _slot(team, tbd=None, pts=None, lost=False):
         if team:
-            return (f'<div class="bks"><span class="bksd">{_SEED[team]}</span>'
+            return (f'<div class="bks{" beat" if lost else ""}">'
+                    f'<span class="bksd">{_SEED[team]}</span>'
                     f'<span class="bkt c{cls(team)}">{team}</span>'
-                    f'<span class="bkr">{_REC2[team]}</span></div>')
+                    f'<span class="bkr">{f"{pts:.2f}" if pts is not None else _REC2[team]}</span>'
+                    '</div>')
         return ('<div class="bks tbd"><span class="bksd">&middot;</span>'
                 f'<span class="bkt">{tbd}</span></div>')
-    def _tie(a, b, tbd_a=None, tbd_b=None, extra=""):
-        return f'<div class="bk{extra}">{_slot(a, tbd_a)}{_slot(b, tbd_b)}</div>'
+    def _tie(a, b, tbd_a=None, tbd_b=None, extra="", scores=None, won=None):
+        _pa = _pb = None
+        if scores:
+            _pa, _pb = scores
+        return (f'<div class="bk{extra}">'
+                f'{_slot(a, tbd_a, _pa, won is not None and won != a)}'
+                f'{_slot(b, tbd_b, _pb, won is not None and won != b)}</div>')
 
     # Sleeper's t1/t2 are not seed-ordered -- one tie came out 6 above 3.
     # Always put the higher seed on top, here and in the semi-final labels.
     def _byseed(m):
         return sorted((_nm(m["t1"]), _nm(m["t2"])), key=lambda t: _SEED[t])
-    _c1 = "".join(_tie(*_byseed(m)) for _, m in sorted(_r1.items()))
+    _c1 = ""
+    for _mid, _m in sorted(_r1.items()):
+        _a, _b = _byseed(_m)
+        if _mid in _R1W:
+            _c1 += _tie(_a, _b, scores=(_wkpts[_RID[_a]], _wkpts[_RID[_b]]),
+                        won=ROSTER[_R1W[_mid]])
+        else:
+            _c1 += _tie(_a, _b)
     _c1 += "".join(f'<div class="bk bye"><div class="bks">'
                    f'<span class="bksd">{_SEED[t]}</span>'
                    f'<span class="bkt c{cls(t)}">{t}</span>'
                    f'<span class="bkbye">Bye</span></div></div>' for t in _byes)
     _c2 = ""
     for _sm in (3, 4):
-        _fa, _fb = _byseed(_bm[_FEED[_sm]])
-        _c2 += _tie(_nm(_bm[_sm]["t1"]), None, tbd_b=f'Winner of {_fa} v {_fb}')
+        _opp = _R1W.get(_FEED[_sm])
+        if _opp:
+            _c2 += _tie(_nm(_bm[_sm]["t1"]), _nm(_opp))
+        else:
+            _fa, _fb = _byseed(_bm[_FEED[_sm]])
+            _c2 += _tie(_nm(_bm[_sm]["t1"]), None, tbd_b=f'Winner of {_fa} v {_fb}')
+    SEMIS = [(_nm(_bm[_sm]["t1"]), _nm(_R1W[_FEED[_sm]]))
+             for _sm in (3, 4) if _FEED[_sm] in _R1W]
     _c3 = _tie(None, None,
                tbd_a=f'Winner of {_nm(_bm[3]["t1"])}&rsquo;s half',
                tbd_b=f'Winner of {_nm(_bm[4]["t1"])}&rsquo;s half', extra=" fin")
@@ -422,6 +472,97 @@ if PLAYOFFS:
         '<th scope="col">W&ndash;L</th><th scope="col">Points for</th>'
         '<th scope="col">What it needs</th></tr></thead>\n'
         f'    <tbody>{_tr}</tbody>\n  </table></div>\n  {_outro}\n')
+
+# ---------------------------------------------------------------------------
+# THE SEMI-FINAL PREVIEW. A dedicated block at the top for the week that is
+# coming rather than the one that has gone. You write the prose and nothing
+# else -- every number is fetched:
+#   * the ties come from SEMIS, which the bracket derived above
+#   * projected points are Sleeper's own projections for the preview week,
+#     read with the scoring field that matches this league (rec = 0.5, so
+#     half-PPR), summed over the best legal lineup each roster could field
+#   * injuries come from the player map's injury_status
+# Players who cannot play are dropped from the projected lineup. The first
+# draft of this did not do that and had Greg starting two receivers who are
+# not playing, which flattered precisely the team the injuries hurt most.
+# Set PREVIEW = None in any week with no fixture to preview.
+# ---------------------------------------------------------------------------
+preview_html = ""
+if PREVIEW:
+    assert SEMIS, "PREVIEW needs decided ties; the bracket has none"
+    _vh, _vintro, _vprose, _voutro = PREVIEW
+    _VW = WEEK + 1
+    _lg = json.load(urllib.request.urlopen(f"https://api.sleeper.app/v1/league/{_LEAGUE}"))
+    _SLOTS = [x for x in _lg["roster_positions"] if x != "BN"]
+    _FIELD = {1.0: "pts_ppr", 0.5: "pts_half_ppr"}.get(
+        _lg["scoring_settings"].get("rec"), "pts_std")
+    _PL = json.load(urllib.request.urlopen("https://api.sleeper.app/v1/players/nfl"))
+    def _ppos(p): return (_PL.get(p) or {}).get("position")
+    def _pnm(p):
+        d = _PL.get(p) or {}
+        return d.get("full_name") or d.get("last_name") or p
+    def _pinj(p): return (_PL.get(p) or {}).get("injury_status") or ""
+    def _pbody(p): return (_PL.get(p) or {}).get("injury_body_part") or ""
+    _CANTPLAY = {"Out", "IR", "PUP", "Suspended", "Doubtful", "NA", "DNR", "Sus"}
+    _PJ = {p: float((v or {}).get(_FIELD) or 0.0) for p, v in json.load(
+        urllib.request.urlopen(
+            f"https://api.sleeper.app/v1/projections/nfl/regular/{SEASON}/{_VW}")).items()}
+    _ROS = {r["roster_id"]: (r.get("players") or []) for r in json.load(
+        urllib.request.urlopen(f"https://api.sleeper.app/v1/league/{_LEAGUE}/rosters"))}
+
+    def _bestline(players):
+        pool = {}
+        for p in players:
+            if _pinj(p) in _CANTPLAY: continue
+            pool.setdefault(_ppos(p), []).append((_PJ.get(p, 0.0), p))
+        for k in pool: pool[k].sort(reverse=True)
+        used, picks = set(), []
+        for slot in [x for x in _SLOTS if x != "FLEX"]:
+            c = [x for x in pool.get(slot, []) if x[1] not in used]
+            if c: used.add(c[0][1]); picks.append((slot, c[0][1], c[0][0]))
+        for _ in [x for x in _SLOTS if x == "FLEX"]:
+            fl = sorted([x for k in ("RB", "WR", "TE") for x in pool.get(k, [])
+                         if x[1] not in used], reverse=True)
+            if fl: used.add(fl[0][1]); picks.append(("FLEX", fl[0][1], fl[0][0]))
+        return picks
+
+    _PROJ, _STARTERS = {}, {}
+    for _t in [x for tie in SEMIS for x in tie]:
+        _pk = _bestline(_ROS[_RID[_t]])
+        _PROJ[_t] = round(sum(x[2] for x in _pk), 2)
+        _STARTERS[_t] = {x[1] for x in _pk}
+
+    def _injrows(team):
+        out = []
+        for p in _ROS[_RID[team]]:
+            st = _pinj(p)
+            if not st: continue
+            out.append((p in _STARTERS[team], _PJ.get(p, 0.0), p, st))
+        out.sort(key=lambda r: (not r[0], -r[1]))
+        return out
+
+    _cards = ""
+    for _a, _b in SEMIS:
+        _hi = max(_PROJ[_a], _PROJ[_b]); _lo = min(_PROJ[_a], _PROJ[_b])
+        _rows = ""
+        for _t in (_a, _b):
+            _ij = _injrows(_t)
+            _chips = "".join(
+                f'<span class="ichip{" ic-out" if st in _CANTPLAY else " ic-q"}">'
+                f'{_pnm(p)} <em>{st}{(" &middot; " + _pbody(p)) if _pbody(p) else ""}</em></span>'
+                for inl, pj, p, st in _ij[:6])
+            _rows += (
+                f'<div class="pvt{" pvfav" if _PROJ[_t] == _hi else ""}">'
+                f'<div class="pvh"><span class="bksd">{_SEED[_t]}</span>'
+                f'<span class="bkt c{cls(_t)}">{_t}</span>'
+                f'<span class="pvp">{_PROJ[_t]:.2f}</span></div>'
+                f'<div class="pvi">{_chips or "<span class=\'ichip ic-ok\'>No one listed</span>"}</div>'
+                '</div>')
+        _cards += (f'<div class="pvcard"><div class="pvm">{_rows}</div>'
+                   f'<p class="pvgap">Projected margin <b>{_hi - _lo:.2f}</b></p>'
+                   f'{_vprose.get((_a, _b), "")}</div>')
+    preview_html = (f'  <h2 class="disp">{_vh}</h2>\n  {_vintro}\n'
+                    f'  <div class="pvwrap">{_cards}</div>\n  {_voutro}\n')
 
 nextweek_html="".join(
  f'<div class="nw"><div class="nwh"><span class="nwt c{cls(a)}">{a}</span>'
@@ -629,6 +770,26 @@ tr.pf-out td{{opacity:.6}}
   font-variant-numeric:tabular-nums}}
 .bkbye{{font-family:"IBM Plex Mono",monospace; font-size:9px; letter-spacing:.12em;
   text-transform:uppercase; color:var(--c12)}}
+.bks.beat{{opacity:.45}}
+.pvwrap{{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:20px 0 4px}}
+.pvcard{{border:1px solid var(--rule); border-radius:3px; padding:15px 16px; background:var(--surface-2)}}
+.pvm{{display:grid; gap:11px}}
+.pvt{{border-left:2px solid var(--rule-strong); padding-left:11px}}
+.pvt.pvfav{{border-left-color:var(--c11)}}
+.pvh{{display:flex; align-items:baseline; gap:9px}}
+.pvp{{font-family:"IBM Plex Mono",monospace; font-size:16px; font-weight:600;
+  font-variant-numeric:tabular-nums; margin-left:auto}}
+.pvi{{display:flex; flex-wrap:wrap; gap:5px; margin-top:7px}}
+.ichip{{font-family:"IBM Plex Mono",monospace; font-size:9.5px; line-height:1.35;
+  padding:3px 6px; border-radius:2px; background:#23272F; color:var(--ink-2)}}
+.ichip em{{font-style:normal; color:var(--ink-3)}}
+.ichip.ic-out{{background:#33222A; color:#D98A98}}
+.ichip.ic-q{{background:#332C19; color:#D4B05E}}
+.ichip.ic-ok{{color:var(--ink-3)}}
+.pvgap{{font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--ink-3); margin:13px 0 0;
+  padding-top:10px; border-top:1px solid var(--rule)}}
+.pvcard p:not(.pvgap){{font-size:15.5px; color:var(--ink-2); margin:11px 0 0}}
 table.trades td.tm{{font-weight:600; white-space:nowrap}}
 table.trades td.tg{{color:var(--ink-2); font-size:13px}}
 table.trades td.tp{{font-family:"IBM Plex Mono",monospace; font-variant-numeric:tabular-nums; text-align:right}}
@@ -679,6 +840,7 @@ footer{{margin-top:48px; padding-top:16px; border-top:1px solid var(--rule);
   /* Three bracket columns side by side is 120px a column on a phone, which
      truncates every team name. Stack the rounds instead. */
   .bkcols{{grid-template-columns:1fr; gap:22px}}
+  .pvwrap{{grid-template-columns:1fr; gap:14px}}
   .bkt{{white-space:normal}}
 
   table.pf td.pf-s{{margin-bottom:8px}}
@@ -710,6 +872,7 @@ footer{{margin-top:48px; padding-top:16px; border-top:1px solid var(--rule);
   <p class="sub">{SUB}</p>
 
 {playoffs_html}
+{preview_html}
 {bracket_html}
   <h2 class="disp">Scoreboard</h2>
   <ul class="games">{game_rows}</ul>
