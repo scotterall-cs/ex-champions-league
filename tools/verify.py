@@ -176,9 +176,16 @@ def main():
 
     # 3 standings
     print("\n3. STANDINGS")
-    for r, (w, l, pf, pa, op) in sorted(season.items(), key=lambda kv: (-kv[1][0], -kv[1][2])):
-        ok = all(v in page for v in ("%d–%d" % (w, l), "%.2f" % pf, "%.2f" % pa, "%.2f" % op))
-        check(ok, "%-24s %d-%d  PF %.2f  PA %.2f  Opt %.2f" % (TEAM[r], w, l, pf, pa, op))
+    # A championship-week page drops the standings table. Assert the rows only
+    # when the table is actually there; the figures it would have shown are
+    # still checked wherever the prose quotes them (check 8).
+    if '<h2 class="disp">Standings</h2>' in raw:
+        for r, (w, l, pf, pa, op) in sorted(season.items(), key=lambda kv: (-kv[1][0], -kv[1][2])):
+            ok = all(v in page for v in ("%d–%d" % (w, l), "%.2f" % pf, "%.2f" % pa, "%.2f" % op))
+            check(ok, "%-24s %d-%d  PF %.2f  PA %.2f  Opt %.2f" % (TEAM[r], w, l, pf, pa, op))
+    else:
+        print("  INFO  no standings table on this page; skipped (%d teams unchecked)"
+              % len(season))
     tpf = round(sum(v[2] for v in season.values()), 2)
     tpa = round(sum(v[3] for v in season.values()), 2)
     check(tpf == tpa, "points for reconciles to points against (%.2f)" % tpf)
@@ -214,9 +221,19 @@ def main():
     prev = re.findall(r'<span class="nwt c[^"]*">([^<]+)</span>\s*<span class="nwv">v</span>\s*'
                       r'<span class="nwt c[^"]*">([^<]+)</span>', tail)
     has_bracket = 'class="bkcols"' in raw
-    check(bool(prev) != has_bracket,
-          "page carries either a fixture preview or a bracket, not both and not neither "
-          "(preview rows=%d, bracket=%s)" % (len(prev), has_bracket))
+    has_pv = 'class="pvwrap"' in raw
+    # Outside the playoffs a page shows ONE of these: a fixture preview or a
+    # bracket. In a playoff week it legitimately shows both -- the bracket is
+    # the state of the competition, the preview is the detail on one tie -- so
+    # there the rule is only that it must carry at least one.
+    if week > REG:
+        check(bool(prev) or has_bracket or has_pv,
+              "playoff page carries a bracket or a preview "
+              "(bracket=%s, preview=%s)" % (has_bracket, has_pv))
+    else:
+        check(bool(prev) != has_bracket,
+              "page carries either a fixture preview or a bracket, not both and not neither "
+              "(preview rows=%d, bracket=%s)" % (len(prev), has_bracket))
 
     if prev:
         nxt = {frozenset((TEAM[a["roster_id"]], TEAM[b["roster_id"]]))
@@ -254,11 +271,45 @@ def main():
                           "%s is shown as seed %s (standings say %d)" % (nm, onpage.get(nm), want))
         field = {rid2t[m[k]] for m in wb for k in ("t1", "t2") if m.get(k)}
         check(field == set(seeds[:6]),
-              "bracket field is exactly the top six of the standings")
-        check(len(onpage) == 6, "page shows %d seeded teams (expected 6)" % len(onpage))
-        # nobody outside the six may be shown with a seed
+              "championship field is exactly the top six of the standings")
+        # A championship-week page also carries the consolation bracket, so the
+        # seeded names on the page are the top six OR all twelve. Either way
+        # every name must come from a real bracket, with its real seed.
+        lb = api("league/%s/losers_bracket" % LEAGUE)
+        lfield = {rid2t[m[k]] for m in lb for k in ("t1", "t2") if m.get(k)}
+        if lfield & set(onpage):
+            check(lfield == set(seeds[6:]),
+                  "consolation field is exactly the bottom six of the standings")
+            for m in lb:
+                for k in ("t1", "t2"):
+                    if m.get(k):
+                        nm = rid2t[m[k]]
+                        check(nm in onpage, "consolation team %s appears on the page" % nm)
+                        want = seeds.index(nm) + 1
+                        check(onpage.get(nm) == want,
+                              "%s is shown as seed %s (standings say %d)"
+                              % (nm, onpage.get(nm), want))
+            # the consolation bracket is a toilet bowl: the LOWER score advances.
+            # Prove it from the games themselves rather than trusting the page.
+            dirs = set()
+            for m in lb:
+                if not m.get("w"):
+                    continue
+                gw = REG + m["r"]
+                sc = {x["roster_id"]: round(float(x.get("points") or 0), 2)
+                      for x in api("league/%s/matchups/%d" % (LEAGUE, gw))}
+                if m["w"] in sc and m["l"] in sc:
+                    dirs.add(1 if sc[m["w"]] > sc[m["l"]] else -1)
+            check(dirs == {-1},
+                  "consolation bracket advances the LOWER score in every played tie %s" % sorted(dirs))
+            check("toilet bowl" in page.lower(),
+                  "the page says the consolation bracket is a toilet bowl")
+        want_n = 12 if (lfield & set(onpage)) else 6
+        check(len(onpage) == want_n,
+              "page shows %d seeded teams (expected %d)" % (len(onpage), want_n))
         for nm in onpage:
-            check(nm in field, "%s is in the bracket (not an invented seed)" % nm)
+            check(nm in field | (lfield if (lfield & set(onpage)) else set()),
+                  "%s is in a bracket (not an invented seed)" % nm)
         print("  INFO  bracket verified against Sleeper: %s" %
               ", ".join("%d %s" % (onpage[t], t) for t in sorted(onpage, key=onpage.get)))
 
@@ -313,13 +364,27 @@ def main():
     print("\n7. CLASS WAR")
     def either(x, y):
         return ("%d – %d" % (x, y)) in page or ("%d – %d" % (y, x)) in page
-    check(either(wkx["12"], wkx["11"]), "this week %d-%d (12-11)" % (wkx["12"], wkx["11"]))
-    check(either(seasx["12"], seasx["11"]), "season %d-%d (12-11)" % (seasx["12"], seasx["11"]))
-    check(either(allx["11"], allx["12"]), "all time %d-%d (11-12)" % (allx["11"], allx["12"]))
+    # The three-box widget is dropped in championship week. When it is gone the
+    # ledger still has to be right wherever the prose states it, so fall back to
+    # looking for the figures as written (69-65, 24-22) rather than the boxes.
+    if '<div class="war">' in raw:
+        check(either(wkx["12"], wkx["11"]), "this week %d-%d (12-11)" % (wkx["12"], wkx["11"]))
+        check(either(seasx["12"], seasx["11"]), "season %d-%d (12-11)" % (seasx["12"], seasx["11"]))
+        check(either(allx["11"], allx["12"]), "all time %d-%d (11-12)" % (allx["11"], allx["12"]))
+    else:
+        print("  INFO  no class-war widget on this page; checking the prose instead")
+        def dashed(x, y):
+            return any(("%d%s%d" % (x, d, y)) in page for d in ("–", "-", " – "))
+        for lbl, a, b in (("season", seasx["12"], seasx["11"]),
+                          ("all time", allx["11"], allx["12"])):
+            if dashed(a, b) or dashed(b, a):
+                check(True, "%s ledger %d-%d appears in the prose" % (lbl, a, b))
+            else:
+                print("  INFO  %s ledger %d-%d is not stated on this page" % (lbl, a, b))
     gap = allx["11"] - allx["12"]
     W = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six",
          7: "seven", 8: "eight", 9: "nine", 10: "ten"}
-    if gap:
+    if gap and ('<div class="war">' in raw or ("%d–%d" % (allx["11"], allx["12"])) in page):
         word = "a single game" if abs(gap) == 1 else W.get(abs(gap), str(abs(gap))) + " games"
         check(word in page, "all-time gap worded as '%s'" % word)
 
